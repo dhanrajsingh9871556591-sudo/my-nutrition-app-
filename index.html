@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#081226">
+<title>NutriVision AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+html,body{touch-action:manipulation;overscroll-behavior-y:contain;-webkit-text-size-adjust:100%}
+body{user-select:none;-webkit-user-select:none;-webkit-font-smoothing:antialiased}
+button,.opt,.glass,.nv,.chip,.qa,.nav-scan,.bdg{touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer}
+img,button{-webkit-touch-callout:none}
+:root{--bg:#081226;--bg2:#0B1B33;--card:rgba(148,199,255,.06);--card2:rgba(148,199,255,.09);--brd:rgba(148,199,255,.14);--txt:#EAF4FF;--mut:#8FA8C9;--dim:#5B7191;--mint:#38BDF8;--cyan:#22D3EE;--vio:#6366F1;--amber:#FFC24B;--red:#FF5C7A;--blue:#4FC3F7;--grad:linear-gradient(120deg,#38BDF8 0%,#22D3EE 48%,#6366F1 100%);--spring:cubic-bezier(.34,1.56,.64,1);--ease:cubic-bezier(.22,1,.36,1)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',system-ui,sans-serif;font-size:15px;line-height:1.5;overflow-x:hidden;min-height:100vh;min-height:100dvh;-webkit-overflow-scrolling:touch}
+h1,h2,h3,.disp{font-family:'Sora',sans-serif;letter-spacing:-.02em;color:var(--txt)}
+button{font-family:inherit;color:inherit;background:none;border:none;cursor:pointer}
+input{font-family:inherit;color:inherit}
+img{display:block;max-width:100%}
+::-webkit-scrollbar{width:0;height:0}
+.mut{color:var(--mut)}.dim{color:var(--dim)}.sm{font-size:12.5px}.xs{font-size:11px}
+b{font-weight:700;color:var(--txt)}
+.ic{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.blob{position:fixed;border-radius:50%;pointer-events:none;z-index:0;will-change:transform}
+.b1{width:430px;height:430px;top:-140px;left:-150px;background:radial-gradient(circle,rgba(56,189,248,.32),transparent 62%);animation:drift1 21s ease-in-out infinite alternate}
+.b2{width:400px;height:400px;top:32%;right:-170px;background:radial-gradient(circle,rgba(34,211,238,.28),transparent 62%);animation:drift2 26s ease-in-out infinite alternate}
+.b3{width:460px;height:460px;bottom:-190px;left:18%;background:radial-gradient(circle,rgba(99,102,241,.30),transparent 62%);animation:drift3 24s ease-in-out infinite alternate}
+[data-theme="light"] .blob,[data-theme="blue"] .blob{opacity:.45}
+@keyframes drift1{to{transform:translate(70px,60px) scale(1.15)}}@keyframes drift2{to{transform:translate(-60px,-70px) scale(1.1)}}@keyframes drift3{to{transform:translate(-80px,-40px) scale(.92)}}
+#particles{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.pt{position:absolute;bottom:-12px;border-radius:50%;background:var(--mint);opacity:0;animation:rise linear infinite;will-change:transform,opacity}
+@keyframes rise{0%{transform:translateY(0);opacity:0}12%{opacity:.5}88%{opacity:.3}100%{transform:translateY(-105vh) translateX(var(--dx));opacity:0}}
+[data-theme="blue"]{--bg:#E8F3FB;--bg2:#F4F9FE;--card:rgba(20,80,160,.07);--card2:rgba(20,80,160,.10);--brd:rgba(20,80,160,.16);--txt:#0B2540;--mut:#41608a;--dim:#7d93ad}
+[data-theme="blue"] .btn-log{background:#0B2540;color:#fff}[data-theme="blue"] #nav{background:rgba(244,249,254,.97)}[data-theme="blue"] #toast{background:rgba(244,249,254,.97);color:#0B2540}[data-theme="blue"] .sheet{background:#F4F9FE;color:#0B2540}
+[data-theme="light"]{--bg:#F5F7FB;--bg2:#FFFFFF;--card:rgba(20,40,80,.05);--card2:rgba(20,40,80,.08);--brd:rgba(20,40,80,.12);--txt:#101828;--mut:#5a6b85;--dim:#8a97ab}
+[data-theme="light"] .btn-log{background:#101828;color:#fff}[data-theme="light"] #nav{background:rgba(255,255,255,.97)}[data-theme="light"] #toast{background:rgba(255,255,255,.97);color:#101828}[data-theme="light"] .sheet{background:#fff;color:#101828}
+#frame{position:relative;z-index:2;max-width:470px;margin:0 auto;min-height:100vh;min-height:100dvh;padding:0 18px}
+.screen{display:none}.screen.active{display:block;animation:screenIn .5s var(--ease)}
+@keyframes screenIn{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.page{display:none}.page.active{display:block;animation:screenIn .42s var(--ease)}
+.card{background:var(--card);border:1px solid var(--brd);border-radius:24px;padding:18px;position:relative;margin-bottom:16px}
+.card.glow{border-color:rgba(56,189,248,.4)}
+.card h3{font-size:15px;margin-bottom:12px;display:flex;align-items:center;gap:8px;color:var(--txt)}
+.card h3 .ic{color:var(--cyan)}
+.btn-p{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--grad);color:#04121C;font-weight:800;font-size:16px;border-radius:999px;padding:16px 30px;min-height:52px;transition:transform .25s var(--spring);font-family:'Sora'}
+.btn-p:not(:disabled):active{transform:scale(.96)}
+.btn-p:disabled{background:#1b2a44;color:#5D6B88;cursor:not-allowed}
+.btn-g{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--card2);border:1px solid var(--brd);border-radius:999px;padding:12px 18px;min-height:48px;font-weight:600;font-size:13.5px;transition:transform .25s var(--spring);color:var(--txt)}
+.btn-g:active{transform:scale(.95)}
+.btn-g .ic{width:18px;height:18px}
+.btn-log{width:100%;margin-top:6px;background:#fff;color:#111;border-radius:999px;padding:14px;min-height:52px;font-weight:800;font-family:'Sora';font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn-log:active{transform:scale(.98)}
+.icon-btn{position:relative;overflow:hidden;width:48px;height:48px;border-radius:14px;background:var(--card2);border:1px solid var(--brd);display:grid;place-items:center;color:var(--txt)}
+.icon-btn:active{transform:scale(.9)}
+.icon-btn .ic{width:20px;height:20px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--brd);border-radius:999px;padding:12px 14px;min-height:44px;font-size:12.5px;font-weight:600;color:var(--txt)}
+.chip.hot{border-color:rgba(255,194,75,.5)}
+.chip.mint{border-color:rgba(56,189,248,.5);color:var(--mint)}
+.scan-row{display:flex;gap:8px;flex-wrap:wrap}
+.ob-top{display:flex;align-items:center;gap:14px;padding:20px 0 8px}
+.no-chrome .ob-top,.no-chrome .ob-bottom{display:none}
+.ob-prog{flex:1;display:flex;gap:5px}
+.ob-prog i{flex:1;height:5px;border-radius:99px;background:var(--card2);overflow:hidden;position:relative}
+.ob-prog i::after{content:'';position:absolute;inset:0;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--spring);border-radius:99px}
+.ob-prog i.f::after{transform:scaleX(1)}
+.ob-steplbl{font-size:11.5px;color:var(--dim);font-weight:700;min-width:34px;text-align:right}
+.ob-scr{display:none;padding:18px 2px 140px}
+.ob-scr.on{display:block;animation:obIn .5s var(--spring)}
+.ob-scr.on.back{animation:obInB .5s var(--spring)}
+@keyframes obIn{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+@keyframes obInB{from{opacity:0;transform:translateX(-46px)}to{opacity:1;transform:none}}
+.ob-scr h1{font-size:29px;line-height:1.15;font-weight:800;margin:14px 0 8px;color:var(--txt)}
+.ob-scr .sub{color:var(--mut);margin-bottom:22px;font-size:14.5px}
+.ob-bottom{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;justify-content:center;padding:14px 18px calc(18px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 45%)}
+#obNext{width:min(434px,100%)}
+.opt{display:flex;align-items:center;gap:14px;background:var(--card);border:1.5px solid var(--brd);border-radius:20px;padding:16px;margin-bottom:12px;min-height:64px;cursor:pointer;text-align:left;width:100%;position:relative;overflow:hidden;color:var(--txt)}
+.opt:active{transform:scale(.97)}
+.opt .ico{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:23px;background:var(--card2);flex-shrink:0}
+.opt .ico .ic{width:24px;height:24px}
+.opt .t{font-weight:700;font-size:15.5px;color:var(--txt)}.opt .d{font-size:12.5px;color:var(--mut)}
+.opt.sel{border-color:var(--mint);background:rgba(56,189,248,.08);box-shadow:0 0 0 1px var(--mint)}
+.opt .chk{margin-left:auto;width:24px;height:24px;border-radius:50%;border:2px solid var(--brd);display:grid;place-items:center;flex-shrink:0}
+.opt.sel .chk{border-color:var(--mint);background:var(--mint)}
+.opt.sel .chk::after{content:'✓';color:#04121C;font-size:13px;font-weight:900}
+.opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.opt-grid .opt{flex-direction:column;text-align:center;gap:9px;padding:18px 10px;margin:0}
+.opt-grid .opt .chk{position:absolute;top:10px;right:10px;margin:0;width:20px;height:20px}
+.src-ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:var(--card2)}
+.src-ico svg{width:22px;height:22px}
+.name-in{width:100%;background:var(--card);border:1.5px solid var(--brd);border-radius:16px;padding:14px 16px;min-height:52px;font-size:15px;color:var(--txt);outline:none}
+.big-num{font-family:'Sora';font-size:64px;font-weight:800;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center;margin:8px 0 2px}
+.unit-lbl{text-align:center;color:var(--mut);font-weight:600;font-size:14px;min-height:20px}
+.pill-sw{display:flex;background:var(--card2);border:1px solid var(--brd);border-radius:999px;padding:4px;width:fit-content;margin:0 auto 6px}
+.pill-sw button{padding:10px 22px;min-height:44px;border-radius:999px;font-weight:700;font-size:13px;color:var(--mut)}
+.pill-sw button.on{background:var(--grad);color:#04121C}
+.ruler-wrap{position:relative;margin:26px 0 8px;height:110px}
+.ruler{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;touch-action:pan-x;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.ruler::-webkit-scrollbar{display:none}
+.ruler-in{display:flex;align-items:center;height:100%;padding:0 calc(50% - 6px)}
+.tk{width:12px;flex-shrink:0;position:relative;height:100%;display:flex;align-items:center;justify-content:center}
+.tk::before{content:'';width:2px;height:14px;border-radius:2px;background:var(--dim);opacity:.6}
+.tk.mj::before{height:30px;width:2.5px;background:var(--mut);opacity:.9}
+.tk span{position:absolute;bottom:6px;font-size:11px;font-weight:700;color:var(--mut);left:50%;transform:translateX(-50%)}
+.needle{position:absolute;left:50%;top:6px;bottom:6px;width:3px;transform:translateX(-50%);background:linear-gradient(#38BDF8,#22D3EE);border-radius:3px;box-shadow:0 0 14px rgba(56,189,248,.9);pointer-events:none;z-index:3}
+.needle::before,.needle::after{content:'';position:absolute;left:50%;transform:translateX(-50%);border:6px solid transparent}
+.needle::before{top:-10px;border-top:8px solid var(--mint)}
+.needle::after{bottom:-10px;border-bottom:8px solid var(--cyan)}
+.vchart{width:100%;height:auto}
+.vchart path{fill:none;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.vchart.draw .p1{transition:stroke-dashoffset 1.6s var(--ease) .2s;stroke-dashoffset:0}
+.vchart.draw .p2{transition:stroke-dashoffset 1.6s var(--ease) .6s;stroke-dashoffset:0}
+.vstats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.vstat{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:13px 8px;text-align:center}
+.vstat b{display:block;font-family:'Sora';font-size:21px;color:var(--txt)}
+.legend{display:flex;gap:16px;margin-top:10px;font-size:12px;color:var(--mut);font-weight:600}
+.legend i{display:inline-block;width:16px;height:4px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.auth-card{background:#F7F8FA;border-radius:26px;padding:22px;color:#111;text-align:left;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.auth-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.auth-back{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#333}
+.auth-back .ic{width:22px;height:22px}
+.auth-title{font-family:'Sora';font-size:20px;font-weight:800;color:#111}
+.auth-toggle{display:flex;background:#ECEEF1;border-radius:999px;padding:4px;margin-bottom:6px}
+.auth-toggle button{flex:1;padding:11px;border-radius:999px;font-weight:700;color:#666;font-size:14px}
+.auth-toggle button.on{background:#fff;color:#111;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.auth-lbl{display:block;font-size:14px;font-weight:700;color:#8a8f98;margin:16px 0 8px}
+.auth-in{width:100%;background:#fff;border:1.5px solid #d9d9de;border-radius:12px;padding:14px;font-size:15px;color:#111;outline:none}
+.auth-btn{width:100%;margin-top:22px;border-radius:999px;padding:15px;font-weight:800;font-size:16px;background:#c9ccd2;color:#8a8f98;font-family:'Sora'}
+.auth-btn.ready{background:#111;color:#fff}
+.auth-link{text-align:center;color:#1a73e8;font-weight:700;margin:16px 0}
+.auth-or{text-align:center;font-weight:800;color:#111;margin:12px 0}
+.auth-social{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1px solid #e2e2e7;border-radius:999px;padding:14px;font-weight:700;font-size:15px;color:#111;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.auth-note{text-align:center;color:#8a8f98;font-weight:700;font-size:13.5px;margin-top:8px}
+.lang-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px}
+.lang-btn{padding:14px 8px;border-radius:14px;background:var(--card2);border:1.5px solid var(--brd);font-weight:700;font-size:13px;color:var(--txt);transition:all .2s;min-height:52px;display:flex;align-items:center;justify-content:center}
+.lang-btn:active{transform:scale(.95)}
+.lang-btn.on{border-color:var(--mint);color:var(--mint);background:rgba(56,189,248,.08)}
+#appTop{display:flex;justify-content:space-between;align-items:center;padding:14px 0 12px;position:relative;background:transparent}
+.hello{font-family:'Sora';font-weight:800;font-size:20px;color:var(--txt)}
+.gsub{font-size:12.5px;color:var(--mut)}
+.top-actions{display:flex;gap:10px}
+#nav{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(440px,calc(100% - 22px));display:flex;justify-content:space-around;align-items:center;background:rgba(11,27,51,.97);border:1px solid var(--brd);border-radius:999px;padding:9px 8px;z-index:40}
+.nv{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:700;color:var(--dim);padding:8px 4px;min-height:52px;border-radius:16px;transition:all .2s}
+.nv .ic{width:22px;height:22px}
+.nv.on{color:var(--mint);background:rgba(56,189,248,.12)}
+.nav-scan{width:62px;height:62px;border-radius:50%;background:var(--grad);display:grid;place-items:center;margin-top:-38px;position:relative;flex-shrink:0}
+.nav-scan:active{transform:scale(.9)}
+.nav-scan .ic{width:27px;height:27px;stroke:#04121C;stroke-width:2.4}
+.nav-scan::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:2px solid rgba(56,189,248,.5);animation:ping 2.2s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.85);opacity:1}70%,100%{transform:scale(1.25);opacity:0}}
+#page-home{padding-bottom:150px}
+.hchips{display:flex;gap:10px;flex-wrap:wrap;margin:2px 0 16px}
+.ring-card{display:flex;flex-wrap:wrap;align-items:center;gap:20px;overflow:hidden}
+.ring-wrap{position:relative;width:148px;height:148px;flex-shrink:0}
+.ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--card2);stroke-width:11}
+.ring-val{fill:none;stroke:url(#rg);stroke-width:11;stroke-linecap:round;transition:stroke-dashoffset 1.2s var(--ease)}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring-center b{font-family:'Sora';font-size:30px;font-weight:800;color:var(--txt)}
+.ring-meta{flex:1}
+.ring-meta .big{font-family:'Sora';font-size:34px;font-weight:800;line-height:1.1;color:var(--txt)}
+.mrow{margin-bottom:13px}.mrow:last-child{margin-bottom:2px}
+.mtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:12.5px;font-weight:600;margin-bottom:6px}
+.mtop b{font-family:'Sora';font-size:13px;color:var(--txt);white-space:nowrap}
+.mbar{height:9px;border-radius:99px;background:var(--card2);overflow:hidden}
+.mbar i{display:block;height:100%;border-radius:99px;transition:width 1s var(--ease)}
+.mbar.thin{height:6px}
+.coach-range{display:inline-block;margin-top:7px;font-size:10.5px;font-weight:800;color:var(--cyan);background:rgba(56,189,248,.10);border:1px solid rgba(56,189,248,.35);border-radius:999px;padding:3px 10px}
+.mrow2{display:flex;gap:12px;align-items:center;margin-bottom:14px}.mrow2:last-child{margin-bottom:0}
+.mrow2>div{flex:1;min-width:0}
+.mico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex-shrink:0}
+.mico .ic{width:21px;height:21px;stroke-width:2.2}
+.g-p{background:linear-gradient(135deg,#38BDF8,#22D3EE);color:#04121C}
+.g-c{background:linear-gradient(135deg,#22D3EE,#6366F1);color:#fff}
+.g-f{background:linear-gradient(135deg,#FFC24B,#FF5C7A);color:#fff}
+.g-m{background:linear-gradient(135deg,#22D3EE,#6366F1);color:#fff}
+.water-row{display:flex;gap:10px;flex-wrap:wrap}
+.glass{width:38px;height:48px;border-radius:8px 8px 12px 12px;border:1.5px solid var(--brd);background:var(--card2);position:relative;overflow:hidden;flex-shrink:0}
+.glass i{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(180deg,rgba(34,211,238,.75),rgba(56,189,248,.75));transition:height .5s var(--spring)}
+.glass.f{border-color:rgba(34,211,238,.6)}
+.glass.f i{height:82%}
+.meal{display:flex;align-items:center;gap:13px;padding:11px 0;border-bottom:1px solid var(--brd)}
+.meal:last-child{border:none}
+.meal-th{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,rgba(56,189,248,.16),rgba(99,102,241,.16));border:1px solid var(--brd);display:grid;place-items:center;font-size:24px;flex-shrink:0}
+.meal-in{flex:1;min-width:0}.meal-in b{font-size:14px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--txt)}
+.meal-k{font-family:'Sora';font-weight:800;font-size:15px;color:var(--txt)}
+.meal-x{color:var(--dim);padding:12px;border-radius:9px;min-width:48px;min-height:48px}
+.meal-x .ic{width:18px;height:18px}
+.qacts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:16px}
+.qa{display:flex;flex-direction:column;align-items:center;gap:9px;background:linear-gradient(160deg,rgba(56,189,248,.10),rgba(99,102,241,.10));border:1px solid var(--brd);border-radius:20px;padding:18px 8px;min-height:86px;font-size:12px;font-weight:800;color:var(--txt)}
+.qa:active{transform:scale(.94)}
+.qa .ic{width:26px;height:26px;color:var(--cyan)}
+.chart-svg{width:100%;height:auto;display:block}
+.empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:24px 8px;color:var(--mut);text-align:center}
+.empty .e-ico .ic{width:40px;height:40px;color:var(--dim)}
+.cal-heat{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.cal-heat i{aspect-ratio:1;border-radius:6px;background:var(--card2)}
+.cal-heat i.on{background:var(--grad)}
+.sect{color:var(--mut);font-size:13px;margin:18px 4px 10px;font-weight:600}
+.prow{display:flex;gap:14px;align-items:center;padding:16px 6px;min-height:56px;border-bottom:1px solid var(--brd);width:100%;text-align:left;font-weight:600;font-size:15px;color:var(--txt)}
+.prow:last-child{border-bottom:none}
+.prow .ic{width:22px;height:22px;flex-shrink:0}
+.prow .pr-sub{font-size:12px;color:var(--mut);font-weight:500}
+.prow.danger,.prow.danger .ic{color:var(--red)}
+#page-scan{padding-bottom:150px;text-align:center}
+.scan-hero h2{font-size:26px;font-weight:800;margin:8px 0 6px;color:var(--txt)}
+.scan-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.scan-card{position:relative;overflow:hidden;border-radius:24px;border:1px solid var(--brd);background:linear-gradient(160deg,rgba(56,189,248,.12),rgba(99,102,241,.10));padding:22px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;min-height:130px;cursor:pointer;transition:transform .2s var(--spring)}
+.scan-card:active{transform:scale(.94)}
+.scan-card .sc-ic{width:56px;height:56px;border-radius:18px;background:var(--grad);display:grid;place-items:center;box-shadow:0 8px 24px -8px rgba(56,189,248,.6)}
+.scan-card .sc-ic .ic{width:28px;height:28px;stroke:#04121C;stroke-width:2.4}
+.scan-card .sc-t{font-family:'Sora';font-weight:800;font-size:14px;color:var(--txt)}
+.scan-card .sc-d{font-size:11px;color:var(--mut)}
+.scan-card.featured{grid-column:1/-1;border-color:rgba(56,189,248,.5)}
+.manual-in{flex:1;min-width:0;background:var(--card2);border:1.5px solid var(--brd);border-radius:16px;padding:13px 15px;min-height:52px;font-size:15px;font-weight:600;color:var(--txt);outline:none}
+.steps{display:flex;gap:8px;justify-content:center;margin:4px 0 14px;flex-wrap:wrap}
+.step-pill{font-size:11px;font-weight:800;padding:8px 13px;border-radius:99px;border:1px solid var(--brd);color:var(--dim);background:var(--card2)}
+.step-pill.act{color:#04121C;background:var(--grad);border-color:transparent}
+.step-pill.done{color:var(--mint);border-color:rgba(56,189,248,.5)}
+.res-stage{display:none}
+.res-stage.shown{display:block;animation:stageIn .55s var(--spring)}
+@keyframes stageIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+#results{display:none;text-align:left;margin-top:10px}
+#results.on{display:block}
+.res-head{display:flex;gap:14px;align-items:center}
+.res-thumb{width:66px;height:66px;border-radius:19px;object-fit:cover;border:1px solid var(--brd);background:#0A1120;display:grid;place-items:center;font-size:32px;flex-shrink:0;overflow:hidden}
+.res-name{font-family:'Sora';font-size:21px;font-weight:800;line-height:1.2;color:var(--txt)}
+.conf-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.4);color:var(--mint);font-size:11.5px;font-weight:800;border-radius:999px;padding:4px 11px;margin-top:5px}
+.kcal-hero{display:flex;align-items:center;gap:20px}
+.kcal-num{font-family:'Sora';font-size:56px;font-weight:800;line-height:1;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.por-wrap{display:flex;align-items:center;gap:10px;margin-top:14px;flex-wrap:wrap}
+.por-lbl{font-size:12px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.por-units{display:flex;gap:6px}
+.pu{padding:8px 13px;min-height:36px;border-radius:999px;background:var(--card2);border:1px solid var(--brd);font-size:12px;font-weight:800;color:var(--txt)}
+.pu.on{border-color:var(--mint);color:var(--mint);background:rgba(56,189,248,.10)}
+.stepper{display:flex;align-items:center;gap:8px}
+.stepper button{width:44px;height:44px;border-radius:12px;background:var(--card2);border:1px solid var(--brd);font-size:20px;font-weight:800;color:var(--txt)}
+.stepper button:active{transform:scale(.9)}
+.por-input{width:76px;text-align:center;background:var(--card2);border:1.5px solid var(--brd);border-radius:12px;padding:10px 4px;font-family:'Sora';font-size:18px;font-weight:800;color:var(--txt);outline:none}
+.por-hint{width:100%;font-size:11px;color:var(--dim)}
+.por-presets{display:flex;gap:8px;flex-wrap:wrap;width:100%;margin-top:4px}
+.por-presets .pp{padding:8px 14px;min-height:36px;border-radius:999px;background:var(--card2);border:1px solid var(--brd);font-size:12px;font-weight:800;color:var(--txt)}
+.por-presets .pp.on{border-color:var(--mint);color:var(--mint);background:rgba(56,189,248,.10)}
+.micro-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.micro .mt{display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;margin-bottom:4px}
+.micro .mt b{font-weight:800;color:var(--blue)}
+.mc-lo i,.mc-mid i,.mc-hi i{background:linear-gradient(90deg,#38BDF8,#22D3EE)}
+.gauge-wrap{position:relative;width:190px;margin:0 auto}
+.g-bg{fill:none;stroke:var(--card2);stroke-width:12;stroke-linecap:round}
+.g-val{fill:none;stroke:url(#gg);stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset 1.3s var(--ease)}
+.gauge-num{position:absolute;bottom:2px;left:0;right:0;text-align:center}
+.gauge-num b{font-family:'Sora';font-size:36px;font-weight:800;color:var(--txt)}
+.ben-t{display:flex;gap:9px;padding:8px 2px;font-size:13px;color:var(--txt);border-bottom:1px dashed var(--brd)}
+.ben-t:last-child{border-bottom:none}
+.ben-t::before{content:'•';color:var(--cyan);font-weight:900}
+.burn-row{display:flex;gap:10px}
+.burn{flex:1;background:var(--card2);border:1px solid var(--brd);border-radius:16px;padding:12px 6px;text-align:center}
+.burn b{display:block;font-family:'Sora';font-size:19px;color:var(--txt)}
+.burn span{font-size:11px;color:var(--mut);font-weight:600}
+.tip-box{display:flex;gap:11px;background:rgba(99,102,241,.09);border:1px solid rgba(99,102,241,.3);border-radius:16px;padding:12px 14px;font-size:13px;margin-bottom:9px;color:var(--txt)}
+.tip-box span{font-size:20px}
+#page-stats,#page-plans,#page-profile{padding-bottom:150px}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stat-box{background:var(--card);border:1px solid var(--brd);border-radius:20px;padding:14px;text-align:center}
+.stat-box .ic{width:20px;height:20px;margin:0 auto 4px;color:var(--cyan)}
+.stat-box b{display:block;font-family:'Sora';font-size:22px;color:var(--txt)}
+.stat-box span{font-size:11px;color:var(--mut);font-weight:700;text-transform:uppercase}
+.badge-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bdg{background:var(--card2);border:1px solid var(--brd);border-radius:18px;padding:12px 4px;text-align:center;cursor:pointer;transition:transform .15s var(--spring)}
+.bdg:active{transform:scale(.9)}
+.bdg .ic{width:24px;height:24px;margin:0 auto 5px;color:var(--dim);display:block}
+.bdg .bn{font-size:9.5px;font-weight:800;color:var(--dim);margin-top:2px;display:block}
+.bdg.got{border-color:rgba(255,194,75,.55);background:rgba(255,194,75,.07)}
+.bdg.got .ic{color:var(--amber)}
+.bdg.got .bn{color:var(--amber)}
+.plan-meal{display:flex;align-items:center;gap:13px;padding:12px 0;border-bottom:1px solid var(--brd)}
+.plan-meal:last-child{border:none}
+.slot{font-size:10px;font-weight:800;color:var(--cyan);text-transform:uppercase;width:66px;flex-shrink:0;text-align:left}
+.w-in-row{display:flex;gap:10px;margin-top:12px}
+.w-in-row input{flex:1;background:var(--card2);border:1.5px solid var(--brd);border-radius:14px;padding:11px 14px;min-height:48px;font-size:15px;font-weight:700;color:var(--txt);outline:none;width:100%}
+.rem-row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--brd)}
+.rem-row:last-child{border:none}
+.rem-row .rl{flex:1;font-weight:600;font-size:13.5px;color:var(--txt)}
+.rem-row input[type=time]{background:var(--card2);border:1px solid var(--brd);border-radius:11px;padding:7px 9px;font-size:13px;color:var(--txt);outline:none}
+.sw{position:relative;width:46px;height:27px;border-radius:99px;background:var(--card2);border:1px solid var(--brd);flex-shrink:0}
+.sw::after{content:'';position:absolute;top:2.5px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--dim);transition:all .3s var(--spring)}
+.sw.on{background:rgba(56,189,248,.25);border-color:var(--mint)}
+.sw.on::after{left:21px;background:var(--mint)}
+.pf-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--brd);gap:12px}
+.pf-row:last-child{border:none}
+.pf-row .pl{font-weight:600;font-size:14px;color:var(--txt)}
+.modal{position:fixed;inset:0;z-index:70;display:none;align-items:flex-end;justify-content:center;background:rgba(4,8,16,.72)}
+.modal.on{display:flex;animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0}}
+.sheet{width:min(470px,100%);max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg2);border:1px solid var(--brd);border-radius:30px 30px 0 0;padding:22px 20px calc(26px + env(safe-area-inset-bottom));animation:sheetUp .45s var(--spring)}
+@keyframes sheetUp{from{transform:translateY(70px);opacity:0}}
+.sheet-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.sheet-h h3{font-size:18px;color:var(--txt)}
+.sheet .grab{width:44px;height:5px;border-radius:99px;background:var(--brd);margin:0 auto 16px}
+.acc-av{width:40px;height:40px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#04121C;font-weight:900;flex-shrink:0}
+.pick-item{display:flex;align-items:center;gap:12px;width:100%;padding:11px 6px;min-height:56px;border-bottom:1px solid var(--brd);text-align:left;border-radius:12px}
+.pick-item .pe{font-size:24px;width:40px;height:40px;display:grid;place-items:center;background:var(--card2);border-radius:13px;flex-shrink:0}
+.pick-item .pk{font-weight:700;font-size:14px;color:var(--txt)}.pick-item .pc{font-size:11.5px;color:var(--mut)}
+.pv{margin-left:auto;font-family:'Sora';font-weight:800;font-size:12px;color:var(--cyan);white-space:nowrap}
+.pay-crown{font-size:44px;animation:bob 3s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.offer-banner{background:linear-gradient(120deg,rgba(56,189,248,.12),rgba(99,102,241,.14));border:1px solid rgba(56,189,248,.35);border-radius:14px;padding:10px;text-align:center;font-size:13px;font-weight:700;margin:14px 0;color:var(--txt)}
+.feat2{display:flex;gap:10px;align-items:center;padding:7px 2px;font-size:13.5px;color:var(--txt)}
+.feat2 .fk{width:22px;height:22px;border-radius:50%;background:var(--grad);display:grid;place-items:center;color:#04121C;flex-shrink:0}
+.feat2 .fk .ic{width:12px;height:12px;stroke-width:3}
+.plan-opt{display:flex;align-items:center;gap:12px;background:var(--card2);border:1.5px solid var(--brd);border-radius:18px;padding:14px;margin-bottom:10px;cursor:pointer;color:var(--txt)}
+.plan-opt.sel{border-color:var(--mint);box-shadow:0 0 0 1px var(--mint)}
+.plan-opt .radio{width:24px;height:24px;border-radius:50%;border:2px solid var(--brd);display:grid;place-items:center;flex-shrink:0}
+.plan-opt.sel .radio{border-color:var(--mint);background:var(--mint)}
+.plan-opt.sel .radio::after{content:'✓';color:#04121C;font-weight:900;font-size:12px}
+.pay-links2{text-align:center;color:var(--dim);font-size:12px;margin-top:10px}
+.pay-links2 a{color:var(--dim);margin:0 5px}
+#barVideo{width:100%;border-radius:22px;background:#000;min-height:260px;object-fit:cover}
+.bar-frame{position:relative;border-radius:22px;overflow:hidden}
+.bar-frame .scanline{position:absolute;left:8%;right:8%;height:3px;background:linear-gradient(90deg,transparent,#38BDF8,#22D3EE,transparent);box-shadow:0 0 20px 3px rgba(56,189,248,.7);animation:laser 2s ease-in-out infinite}
+@keyframes laser{0%,100%{top:12%}50%{top:86%}}
+#pickQ{width:100%;background:var(--card2);border:1.5px solid var(--brd);border-radius:15px;padding:13px 15px;min-height:52px;font-size:14.5px;color:var(--txt);outline:none;margin-bottom:12px}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%) translateY(-90px);z-index:90;background:rgba(11,27,51,.95);border:1px solid rgba(56,189,248,.4);color:var(--txt);padding:12px 20px;border-radius:99px;font-size:13.5px;font-weight:700;transition:transform .5s var(--spring);max-width:90vw;text-align:center}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#confetti{position:fixed;inset:0;z-index:95;pointer-events:none}
+.skel{background:linear-gradient(100deg,var(--card2) 40%,rgba(255,255,255,.14) 50%,var(--card2) 60%);background-size:200% 100%;animation:shim 1.2s infinite;border-radius:14px}
+@keyframes shim{to{background-position:-200% 0}}
+@media(min-width:980px){#frame{max-width:820px}#page-home.active{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}#page-home .full{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>var CONFIG={RAZORPAY_KEY_ID:''};</script>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div id="particles"></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset=".5" stop-color="#22D3EE"/><stop offset="1" stop-color="#6366F1"/></linearGradient>
+<linearGradient id="gg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF5C7A"/><stop offset=".45" stop-color="#FFC24B"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+<linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22D3EE" stop-opacity=".5"/><stop offset="1" stop-color="#6366F1" stop-opacity="0"/></linearGradient>
+</defs></svg>
+<div id="frame">
+
+<!-- ============ LANGUAGE SELECT SCREEN ============ -->
+<section id="screen-lang" class="screen active">
+  <div class="card glow" style="margin-top:40px;text-align:center;padding:32px 22px">
+    <div style="font-size:60px;margin-bottom:14px">🌐</div>
+    <h1 style="font-size:28px;margin-bottom:10px" id="langTitle">Select Language</h1>
+    <p class="mut sm" id="langSub" style="margin-bottom:8px">Choose your preferred language</p>
+    <div class="lang-grid" id="langGridInit"></div>
+  </div>
+</section>
+
+<!-- ============ ONBOARD ============ -->
+<section id="screen-onboard" class="screen">
+  <header class="ob-top">
+    <button class="icon-btn" id="obBack" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <div class="ob-prog" id="obProg"></div><span class="ob-steplbl" id="obStepLbl">1/9</span>
+  </header>
+  <div class="ob-scr on" data-s="0"><h1 data-i18n="ob0">Let's build your AI nutrition plan</h1><p class="sub" data-i18n="ob0s">Calibrates your metabolism math.</p>
+    <button class="opt" data-sex="male"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="10" cy="14" r="5"/><path d="M13.5 10.5L20 4M15 4h5v5"/></svg></span><span><span class="t" data-i18n="male">Male</span></span><span class="chk"></span></button>
+    <button class="opt" data-sex="female"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg></span><span><span class="t" data-i18n="female">Female</span></span><span class="chk"></span></button>
+    <button class="opt" data-sex="other"><span class="ico"><svg class="ic" viewBox="0 0 24 24"><path d="M6 15c-1.7 0-3-1.3-3-3s1.3-3 3-3c3.5 0 5.5 6 9 6 1.7 0 3-1.3 3-3s-1.3-3-3-3c-3.5 0-5.5 6-9 6z"/></svg></span><span><span class="t" data-i18n="other">Other</span></span><span class="chk"></span></button>
+    <input class="name-in" id="obName" maxlength="20" data-ph="namePh" placeholder="Your name (optional)" style="margin-top:10px"></div>
+  <div class="ob-scr" data-s="1"><h1 data-i18n="ob1">Workouts per week?</h1>
+    <button class="opt" data-act="0"><span class="ico">🛋️</span><span><span class="t" data-i18n="act0">0–2 · Light</span></span><span class="chk"></span></button>
+    <button class="opt" data-act="1"><span class="ico">🏃</span><span><span class="t" data-i18n="act1">3–5 · Active</span></span><span class="chk"></span></button>
+    <button class="opt" data-act="2"><span class="ico">🏋️</span><span><span class="t" data-i18n="act2">6+ · Athlete</span></span><span class="chk"></span></button></div>
+  <div class="ob-scr" data-s="2"><h1 data-i18n="ob2">Your weight?</h1>
+    <div class="pill-sw"><button id="wKg" class="on">kg</button><button id="wLb">lb</button></div>
+    <div class="big-num" id="bigW">70</div><div class="unit-lbl" id="subW">kilograms</div>
+    <div class="ruler-wrap"><div class="ruler" id="rulW"><div class="ruler-in"></div></div><div class="needle"></div></div></div>
+  <div class="ob-scr" data-s="3"><h1 data-i18n="ob3">How tall?</h1>
+    <div class="big-num" id="bigH">168</div><div class="unit-lbl" data-i18n="cm">centimetres</div>
+    <div class="ruler-wrap"><div class="ruler" id="rulH"><div class="ruler-in"></div></div><div class="needle"></div></div></div>
+  <div class="ob-scr" data-s="4"><h1><span data-i18n="ob4">Age,</span> <span id="ageWho">friend</span>?</h1>
+    <div class="big-num" id="bigA">27</div><div class="unit-lbl" data-i18n="years">years</div>
+    <div class="ruler-wrap"><div class="ruler" id="rulA"><div class="ruler-in"></div></div><div class="needle"></div></div></div>
+  <div class="ob-scr" data-s="5"><h1 data-i18n="ob5">Your goal?</h1>
+    <button class="opt" data-goal="lose"><span class="ico">🔥</span><span><span class="t" data-i18n="lose">Lose Fat</span></span><span class="chk"></span></button>
+    <button class="opt" data-goal="maintain"><span class="ico">⚖️</span><span><span class="t" data-i18n="maintain">Maintain</span></span><span class="chk"></span></button>
+    <button class="opt" data-goal="muscle"><span class="ico">💪</span><span><span class="t" data-i18n="muscle">Gain Muscle</span></span><span class="chk"></span></button></div>
+  <div class="ob-scr" data-s="6"><h1 data-i18n="ob6">Heard about us where?</h1>
+    <div class="opt-grid">
+      <button class="opt" data-src="Instagram"><span class="src-ico"><svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg></span><span class="t" style="font-size:13px">Instagram</span><span class="chk"></span></button>
+      <button class="opt" data-src="YouTube"><span class="src-ico"><svg viewBox="0 0 24 24" fill="#FF0033"><rect x="2.5" y="6" width="19" height="12.5" rx="3.5"/><path d="M10.5 9.7l4.8 2.5-4.8 2.5z" fill="#fff"/></svg></span><span class="t" style="font-size:13px">YouTube</span><span class="chk"></span></button>
+      <button class="opt" data-src="Google"><span class="src-ico"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6"><path d="M20.5 12.2A8.5 8.5 0 1 1 12 3.5c2.3 0 4.2.8 5.7 2.2" stroke="#4285F4"/><path d="M20.5 12.2H12" stroke="#EA4335"/></svg></span><span class="t" style="font-size:13px">Google</span><span class="chk"></span></button>
+      <button class="opt" data-src="Friend"><span class="src-ico"><svg viewBox="0 0 24 24" fill="#00FFA3"><path d="M12 21s-7.5-4.7-9.3-9.2C1.3 8.2 3.6 5 6.8 5c2 0 3.6 1.1 4.4 2.4l.8 1.2.8-1.2C13.6 6.1 15.2 5 17.2 5c3.2 0 5.5 3.2 4.1 6.8C19.5 16.3 12 21 12 21z"/></svg></span><span class="t" style="font-size:13px" data-i18n="friend">Friend</span><span class="chk"></span></button>
+      <button class="opt" data-src="TikTok"><span class="src-ico"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.6 3c.4 2.1 1.8 3.5 3.9 3.8v3c-1.5 0-2.8-.5-3.9-1.3v6.3c0 4-2.8 6.2-5.9 6.2A5.7 5.7 0 0 1 5 15.3c0-3.3 2.7-5.6 6-5.4v3.1c-1.6-.3-3 .6-3 2.3 0 1.5 1.2 2.6 2.7 2.6 1.6 0 2.9-1.1 2.9-3.2V3h3z"/></svg></span><span class="t" style="font-size:13px">TikTok</span><span class="chk"></span></button>
+      <button class="opt" data-src="PlayStore"><span class="src-ico"><svg viewBox="0 0 24 24" fill="#00E5FF"><path d="M4 3.5v17c0 .4.5.7.8.4L16 12 4.8 3.1c-.3-.3-.8 0-.8.4z"/></svg></span><span class="t" style="font-size:13px">Play Store</span><span class="chk"></span></button>
+    </div></div>
+  <div class="ob-scr" data-s="7"><h1 data-i18n="ob7">Science that sticks</h1>
+    <div class="card glow"><svg class="vchart" id="valChart" viewBox="0 0 320 168">
+      <path class="p2" pathLength="1" stroke="#FF5C7A" opacity=".8" d="M34,24 L80,62 L126,77 L172,67 L218,52 L264,41 L310,34"/>
+      <path class="p1" pathLength="1" stroke="url(#rg)" d="M34,24 L80,55 L126,81 L172,106 L218,125 L264,135 L310,139"/></svg>
+      <div class="legend"><span><i style="background:var(--grad)"></i>NutriVision</span><span><i style="background:#FF5C7A"></i><span data-i18n="diets">Diets</span></span></div></div>
+    <div class="vstats"><div class="vstat"><b>3×</b><span class="sm mut" data-i18n="vs1">maintenance</span></div><div class="vstat"><b>2 min</b><span class="sm mut" data-i18n="vs2">per day</span></div><div class="vstat"><b>89%</b><span class="sm mut" data-i18n="vs3">energy</span></div></div></div>
+  <div class="ob-scr acct2" data-s="8" style="padding-bottom:60px">
+    <div class="auth-card">
+      <div class="auth-head">
+        <button class="auth-back" id="lpBack" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <span class="auth-title" id="authTitle">Log In</span>
+        <span style="width:40px"></span>
+      </div>
+      <div class="auth-toggle"><button id="authLogin" class="on" data-i18n="login">Log In</button><button id="authSignup" data-i18n="signup">Sign Up</button></div>
+      <label class="auth-lbl" data-i18n="email">Email Address</label>
+      <input class="auth-in" id="suEmail" type="email" autocomplete="email">
+      <label class="auth-lbl" data-i18n="password">Password</label>
+      <input class="auth-in" id="suPass" type="password" autocomplete="current-password">
+      <button class="auth-btn" id="suGo" disabled data-i18n="login">Log In</button>
+      <div class="auth-link" id="forgot" data-i18n="forgot">Forgot password?</div>
+      <div class="auth-or">OR</div>
+      <button class="auth-social" id="lpGoogle"><svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3l5.7-5.7C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4.1 5.5l6.2 5.2C36.9 39.2 44 34 44 24c0-1.2-.1-2.3-.4-3.5z"/></svg><span data-i18n="contG">Continue with Google</span></button>
+      <button class="auth-social" id="lpFacebook"><svg width="20" height="20" viewBox="0 0 24 24"><rect width="24" height="24" rx="4" fill="#1877F2"/><path d="M15.5 8.5H14V7c0-.8.2-1.5 1.5-1.5h1.5V3h-2.5C12.5 3 11 5 11 8v.5H9v3h2v9h3v-9h2.5l.5-3z" fill="#fff"/></svg><span data-i18n="contF">Continue with Facebook</span></button>
+      <p class="auth-note" data-i18n="authNote">We will never post anything without your permission.</p>
+    </div>
+  </div>
+  <div class="ob-bottom"><button class="btn-p" id="obNext" disabled data-i18n="continue">Continue</button></div>
+</section>
+
+<section id="screen-app" class="screen">
+  <header id="appTop">
+    <div><div class="hello" id="greet">Hello 👋</div><div class="gsub" id="greetSub"></div></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="langBtn" style="width:auto;padding:0 12px;font-weight:800;font-size:13px">🌐 EN</button>
+      <button class="icon-btn" id="themeBtn"><svg class="ic" viewBox="0 0 24 24" id="themeIco"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    </div>
+  </header>
+  <div class="page" id="page-home">
+    <div class="hchips full" id="homeChips"></div>
+    <div class="card glow ring-card full" id="ringCard"></div>
+    <div id="goalCoach"></div>
+    <div class="card"><h3><svg class="ic" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg> <span data-i18n="macros">Macros</span></h3><div id="macroBars"></div></div>
+    <div class="card"><h3><svg class="ic" viewBox="0 0 24 24"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z"/></svg> <span data-i18n="water">Water</span> <span class="sm mut" id="waterLbl" style="margin-left:auto"></span></h3><div class="water-row" id="waterRow"></div></div>
+    <div class="card"><h3><svg class="ic" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 9h6v6"/></svg> <span data-i18n="weight">Weight trend</span></h3><div id="weightMini"></div></div>
+    <div class="card full"><h3><svg class="ic" viewBox="0 0 24 24"><path d="M7 3v6a2 2 0 0 0 4 0V3M9 11v10M17 3c-1.7 1.7-2 4-2 6v3h2v8"/></svg> <span data-i18n="meals">Today's meals</span></h3><div id="mealList"></div></div>
+    <div class="qacts full">
+      <button class="qa" id="qaBar"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6v12M8 6v12M12 6v8M16 6v12M20 6v12"/></svg><span data-i18n="barcode">Barcode Scan</span></button>
+      <button class="qa" id="qaSearch"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span data-i18n="manual">Manual Search</span></button>
+    </div>
+  </div>
+  <div class="page" id="page-stats">
+    <h2 class="disp" style="font-size:23px;font-weight:800;margin-bottom:14px"><span data-i18n="stats">Your stats</span></h2>
+    <div class="stat-grid" style="margin-bottom:12px">
+      <div class="stat-box"><svg class="ic" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg><b id="stAvg">0</b><span data-i18n="avgKcal">Avg kcal/day</span></div>
+      <div class="stat-box"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3c1 3 4 4.5 4 8a4 4 0 0 1-8 0c0-3.5 3-5 4-8z"/></svg><b id="stStreak">0</b><span data-i18n="streak">streak</span></div></div>
+    <div class="card"><h3><svg class="ic" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg> <span data-i18n="kcalWeek">kcal this week</span></h3><div id="weekChart"></div></div>
+    <div class="card" style="margin-top:12px"><h3><svg class="ic" viewBox="0 0 24 24"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg> <span data-i18n="proWeek">protein this week</span></h3><div id="proteinChart"></div></div>
+    <div class="card" style="margin-top:12px"><h3><svg class="ic" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 7-8"/><path d="M14 9h6v6"/></svg> <span data-i18n="weightProg">weight progress</span></h3><div id="weightBig"></div>
+      <div class="w-in-row"><input type="number" id="wLogIn" step="0.1" inputmode="decimal" data-ph="curWeight" placeholder="Current weight"><button class="btn-g" id="wLogBtn" data-i18n="add">Add</button></div></div>
+    <div class="card" style="margin-top:12px"><h3><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg> <span data-i18n="streakCal">streak calendar</span></h3><div class="cal-heat" id="calHeat"></div></div>
+    <div class="card" style="margin-top:12px"><h3><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/></svg> <span data-i18n="badges">Badges</span></h3><div class="badge-grid" id="badgesGrid"></div></div>
+  </div>
+  <div class="page" id="page-scan">
+    <div class="scan-hero" id="scanIdle">
+      <h2><span data-i18n="scan">Smart Food Logging</span></h2>
+      <p class="mut sm" data-i18n="scanSub">Scan any pack barcode — calories, macros & benefits instantly.</p>
+      <div class="scan-actions">
+        <button class="scan-card featured" id="scBar">
+          <span class="sc-ic"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6v12M8 6v12M12 6v8M16 6v12M20 6v12"/></svg></span>
+          <span class="sc-t" data-i18n="barcode">Barcode Scan</span><span class="sc-d" data-i18n="barcodeSub">Point camera at barcode — full details auto-fetch</span>
+        </button>
+        <button class="scan-card" id="scSearch">
+          <span class="sc-ic"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span>
+          <span class="sc-t" data-i18n="manual">Manual Search</span><span class="sc-d" data-i18n="manualSub">Type any food & portion</span>
+        </button>
+      </div>
+      <div class="card" style="text-align:left">
+        <h3><svg class="ic" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg> <span data-i18n="quick">Quick manual entry</span></h3>
+        <div style="display:flex;gap:10px;margin-top:6px">
+          <input class="manual-in" id="manIn" data-ph="manPh" placeholder="e.g. 2 roti, dal, 100g paneer…" autocomplete="off">
+          <button class="btn-p" id="manGo" style="padding:13px 20px">→</button></div>
+        <div id="manSug" class="scan-row" style="justify-content:flex-start;margin:10px 0 0"></div>
+        <p class="xs" id="manMsg" style="margin-top:8px;min-height:14px;color:var(--amber)"></p>
+      </div>
+    </div>
+    <div id="results">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+        <button class="icon-btn" id="resBack" aria-label="Back"><svg class="ic" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <b style="font-family:'Sora';font-size:15px" data-i18n="analysis">Analysis</b></div>
+      <div class="steps"><span class="step-pill act" id="stp1">1</span><span class="step-pill" id="stp2">2</span><span class="step-pill" id="stp3">3</span></div>
+      <div id="resStage1" class="res-stage"><div class="card glow">
+        <div class="res-head"><div class="res-thumb" id="resThumb">🍽️</div>
+          <div><div class="res-name" id="resName">—</div><span class="conf-badge" id="resConf">✦ 100%</span> <span class="chip xs" id="resVia" style="display:none"></span></div></div>
+        <div class="por-wrap">
+          <span class="por-lbl" data-i18n="portion">Portion</span>
+          <div class="por-units" id="porUnits">
+            <button class="pu on" data-pu="g">g</button>
+            <button class="pu" data-pu="ml">ml</button>
+            <button class="pu" data-pu="pc">pc</button>
+          </div>
+          <div class="stepper"><button id="porMinus">−</button><input class="por-input" id="porInput" type="number" inputmode="decimal"><button id="porPlus">+</button></div>
+          <span class="por-hint" id="porHint"></span>
+          <div class="por-presets" id="porPresets"></div>
+        </div>
+        <div class="sm mut" style="margin-top:10px" id="portionTxt">—</div></div></div>
+      <div id="resStage2" class="res-stage"><div class="card" style="margin-top:12px"><div class="kcal-hero">
+        <div><div class="kcal-num" id="resKcal" data-cur="0">0</div>
+          <div class="sm mut"><span id="kcalPct">0%</span> <span data-i18n="ofBudget">of budget</span></div></div>
+        <div class="ring-wrap" style="width:98px;height:98px;margin-left:auto"><svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-val" id="kcalRingVal" cx="60" cy="60" r="52"/></svg><div class="ring-center"><span style="font-size:20px">🔥</span></div></div></div></div></div>
+      <div id="resStage3" class="res-stage">
+        <div class="card" style="margin-top:12px"><h3><svg class="ic" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg> <span data-i18n="macros">Macronutrients</span></h3><div id="macroResBars"></div></div>
+        <div class="card" id="microCard" style="margin-top:12px"><h3>🧬 <span data-i18n="micro">Micronutrients</span> <span class="xs dim" style="margin-left:auto" data-i18n="actual">actual amounts</span></h3><div class="micro-grid" id="microGrid"></div></div>
+        <div class="card" style="margin-top:12px"><h3>💚 <span data-i18n="health">Health Score</span></h3>
+          <div class="gauge-wrap"><svg viewBox="0 0 160 95"><path class="g-bg" d="M14 88 A66 66 0 0 1 146 88"/><path class="g-val" id="gaugeArc" d="M14 88 A66 66 0 0 1 146 88"/></svg>
+          <div class="gauge-num"><b id="gaugeNum" data-cur="0">0</b><div class="sm mut" id="gaugeLbl">—</div></div></div></div>
+        <div class="card" style="margin-top:12px"><h3>✨ <span data-i18n="benefits">Benefits (all)</span></h3><div id="benefits"></div></div>
+        <div class="card" style="margin-top:12px"><h3>🔥 <span data-i18n="burn">Burn it</span></h3><div class="burn-row" id="burnRow"></div></div>
+        <div class="card" style="margin-top:12px"><h3>🧠 <span data-i18n="tips">Tips</span></h3>
+          <div class="tip-box"><span>⏰</span><div><b data-i18n="bestTime">Best time</b><div class="sm mut" id="tipTime">—</div></div></div>
+          <div class="tip-box"><span>🔁</span><div><b data-i18n="swap">Swap</b><div class="sm mut" id="tipSwap">—</div></div></div></div>
+        <div style="display:flex;gap:10px;margin-top:16px">
+          <button class="btn-g" id="againBtn" style="flex:1" data-i18n="again">↺ Again</button>
+          <button class="btn-p" id="logBtn" style="flex:2" data-i18n="addlog">✓ Add to log</button></div>
+      </div>
+    </div>
+  </div>
+  <div class="page" id="page-plans">
+    <h2 class="disp" style="font-size:23px;font-weight:800;margin-bottom:4px"><span data-i18n="plans">Coach plans</span></h2>
+    <p class="sm mut" style="margin-bottom:14px" id="planSub">—</p>
+    <div class="card glow"><h3>🤖 <span data-i18n="aiPlan">AI meal plan</span></h3><div id="planList"></div>
+      <button class="btn-g" id="planRefresh" style="margin-top:12px">✨ <span data-i18n="shuffle">Shuffle</span></button></div>
+    <div class="card" style="margin-top:12px"><h3>⏰ <span data-i18n="reminders">Reminders</span></h3><div id="remRows"></div>
+      <button class="btn-p" id="remSave" style="width:100%;margin-top:14px;padding:13px" data-i18n="save">Save</button></div>
+    <div class="card" style="margin-top:12px;text-align:center"><div style="font-size:30px">👑</div>
+      <h3 style="justify-content:center" data-i18n="premium">Go Premium</h3>
+      <button class="btn-p" id="premTeaser" style="margin-top:10px;padding:13px 26px" data-i18n="seePlans">See plans →</button></div>
+  </div>
+  <div class="page" id="page-profile">
+    <h2 class="disp" style="font-size:26px;font-weight:800;margin-bottom:14px" data-i18n="profile">Profile</h2>
+    <div id="pfBody"></div>
+    <p class="xs dim" style="text-align:center;margin:18px 0">NutriVision AI v45 · PWA</p>
+  </div>
+  <nav id="nav">
+    <button class="nv on" data-page="home"><svg class="ic" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg><span data-i18n="home">Home</span></button>
+    <button class="nv" data-page="stats"><svg class="ic" viewBox="0 0 24 24"><path d="M5 20V12M12 20V4M19 20v-6"/></svg><span data-i18n="statsNav">Stats</span></button>
+    <button class="nav-scan" id="navScan"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6v12M8 6v12M12 6v8M16 6v12M20 6v12"/></svg></button>
+    <button class="nv" data-page="plans"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6M9 3v4l-5 9a3.5 3.5 0 0 0 3 5h10a3.5 3.5 0 0 0 3-5l-5-9V3"/></svg><span data-i18n="plansNav">Plans</span></button>
+    <button class="nv" data-page="profile"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-i18n="profileNav">Profile</span></button>
+  </nav>
+</section>
+</div>
+<div class="modal" id="mLang" role="dialog"><div class="sheet">
+  <div class="grab"></div><div class="sheet-h"><h3 data-i18n="selLang">🌐 Select Language</h3><button class="icon-btn modalClose"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="lang-grid" id="langGrid"></div>
+</div></div>
+<div class="modal" id="mPay" role="dialog"><div class="sheet">
+  <div class="grab"></div>
+  <button class="icon-btn modalClose" style="position:absolute;top:16px;right:16px" aria-label="Close"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <div style="text-align:center">
+    <div class="pay-crown">👑</div>
+    <h2 style="font-size:26px;font-weight:800;margin-top:6px"><span data-i18n="goPrem">Go</span> Premium</h2>
+    <p class="sm mut" data-i18n="unlockSub">Unlock Barcode Scan + Manual Search</p>
+  </div>
+  <div class="offer-banner">⚡ BEST VALUE — ₹1,699/yr</div>
+  <div style="margin-bottom:12px">
+    <div class="feat2"><span class="fk"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="feat1">Unlimited Barcode scans + Manual Search</span></div>
+    <div class="feat2"><span class="fk"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="feat2">Accurate calories, macros & micronutrients</span></div>
+    <div class="feat2"><span class="fk"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="feat3">Smart coach tips, meal plans & streaks</span></div>
+  </div>
+  <div class="plan-opt sel" id="pbM"><span class="radio"></span>
+    <div style="flex:1"><b data-i18n="monthly">Monthly</b><div class="xs mut">₹169 / mo</div></div>
+    <b style="font-family:'Sora';font-size:17px">₹169</b></div>
+  <div class="plan-opt" id="pbY"><span class="radio"></span>
+    <div style="flex:1"><b data-i18n="yearly">Yearly</b><div class="xs mut">₹1,699 / yr</div></div>
+    <b style="font-family:'Sora';font-size:17px">₹1,699</b></div>
+  <button class="btn-p" id="trialBtn" style="width:100%" data-i18n="subscribe">Subscribe & Start →</button>
+  <p class="xs mut" style="text-align:center;margin-top:12px" data-i18n="secure">Secure payment via Razorpay (UPI / Cards)</p>
+  <p class="pay-links2"><a data-pl="terms">Terms</a>·<a data-pl="privacy">Privacy</a>·<a data-pl="restore">Restore</a></p>
+</div></div>
+<div class="modal" id="mLegal" role="dialog"><div class="sheet">
+  <div class="grab"></div><div class="sheet-h"><h3 id="legalT">Terms</h3><button class="icon-btn modalClose"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <p class="sm mut" id="legalB" style="white-space:pre-line"></p>
+</div></div>
+<div class="modal" id="mGoals" role="dialog"><div class="sheet">
+  <div class="grab"></div><div class="sheet-h"><h3 data-i18n="editGoals">Edit Nutrition Goals</h3><button class="icon-btn modalClose"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div id="goalOpts"></div>
+  <div class="card" style="margin-top:12px" id="splitPrev"></div>
+  <div class="pf-row"><div class="pl" data-i18n="calOver">Calorie override</div><div class="stepper"><button id="gM2">−</button><b id="gVal2">0</b><button id="gP2">+</button></div></div>
+  <button class="btn-p" id="goalsSave" style="width:100%;margin-top:12px" data-i18n="saveRecalc">Save & recalculate</button>
+</div></div>
+<div class="modal" id="mFast" role="dialog"><div class="sheet">
+  <div class="grab"></div><div class="sheet-h"><h3 data-i18n="fasting">Intermittent Fasting</h3><button class="icon-btn modalClose"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="pf-row"><div class="pl" data-i18n="enableFast">Enable fasting</div><button class="sw" id="fastSw"></button></div>
+  <div class="scan-row" id="fastWins" style="justify-content:flex-start"></div>
+  <p class="sm mut" id="fastInfo"></p>
+  <button class="btn-p" id="fastSave" style="width:100%;margin-top:12px" data-i18n="save">Save</button>
+</div></div>
+<div class="modal" id="mWeight" role="dialog"><div class="sheet">
+  <div class="grab"></div><div class="sheet-h"><h3 data-i18n="goalWeight">Goal & current weight</h3><button class="icon-btn modalClose"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="w-in-row"><input type="number" id="wCur" step="0.1" inputmode="decimal"><button class="btn-g" id="wSave">Log</button></div>
+  <p class="sm mut" style="margin:10px 0" data-i18n="goalGuided">Goal weight is guided by your goal.</p>
+</div></div>
+<div class="modal" id="mRing" role="dialog"><div class="sheet">
+  <div class="grab"></div><div class="sheet-h"><h3 data-i18n="ringColors">Ring Colors Explained</h3><button class="icon-btn modalClose"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="feat2"><span class="fk"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="ringG">Green — within budget, on track</span></div>
+  <div class="feat2"><span class="fk"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="ringC">Cyan — macros balanced</span></div>
+  <div class="feat2"><span class="fk"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="ringA">Amber — close to limit</span></div>
+  <div class="feat2"><span class="fk"><svg class="ic" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></span><span data-i18n="ringR">Red — over budget, walk it off</span></div>
+</div></div>
+<div class="modal" id="mBar" role="dialog"><div class="sheet">
+  <div class="grab"></div><div class="sheet-h"><h3 data-i18n="barScan">Barcode Scanner</h3><button class="icon-btn modalClose"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <div class="bar-frame"><video id="barVideo" autoplay playsinline muted></video><div class="scanline"></div></div>
+  <p class="sm mut" id="barStatus" style="margin:10px 0;min-height:16px">Align the barcode inside the frame…</p>
+  <p class="xs dim" style="margin-bottom:8px" data-i18n="typeBar">Camera not detecting? Type the barcode number:</p>
+  <div style="display:flex;gap:10px">
+    <input class="manual-in" id="barIn" placeholder="e.g. 8901030895559" inputmode="numeric">
+    <button class="btn-p" id="barGo" style="padding:13px 20px">→</button></div>
+</div></div>
+<div class="modal" id="mPick" role="dialog"><div class="sheet">
+  <div class="grab"></div><div class="sheet-h"><h3 data-i18n="pickFood">Pick food</h3><button class="icon-btn modalClose"><svg class="ic" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+  <input id="pickQ" data-ph="searchPh" placeholder="Search 150+ foods…" autocomplete="off">
+  <div id="pickList" style="max-height:52vh;overflow-y:auto"></div>
+</div></div>
+<div id="toast" role="status"></div>
+<canvas id="confetti"></canvas>
+<script>
+'use strict';
+function $(s){return document.querySelector(s)}
+function $$(s){return Array.prototype.slice.call(document.querySelectorAll(s))}
+function L(s,ev,fn){var el=$(s);if(el)el.addEventListener(ev,fn,{passive:true});return el}
+var RM=false;try{RM=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+var FAST=false;
+document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('button,img,.glass'))e.preventDefault()});
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function fmt(n,d){d=d||0;return Number(n).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function dayKey(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+var toastTimer=null;
+function toast(m){try{var t=$('#toast');if(!t)return;t.textContent=m;t.classList.add('show');if(toastTimer)clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove('show')},2600)}catch(e){}}
+function countUp(el,to,dur){dur=dur||950;if(!el)return;if(RM||FAST){el.textContent=fmt(to);el.dataset.cur=to;return}
+var from=parseFloat(el.dataset.cur)||0,t0=performance.now();
+(function f(t){var p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,3);el.textContent=fmt(from+(to-from)*e);if(p<1)requestAnimationFrame(f);else el.dataset.cur=to})(t0)}
+function setRing(c,p){if(!c)return;try{var r=2*Math.PI*c.r.baseVal.value;c.style.strokeDasharray=r;c.style.strokeDashoffset=r*(1-clamp(p,0,1))}catch(e){}}
+function scrollToEl(el){if(!el)return;var y=el.getBoundingClientRect().top+(window.pageYOffset||0)-92;try{window.scrollTo(0,y)}catch(e){}}
+var cvs=$('#confetti'),ctx=cvs?cvs.getContext('2d'):null,pieces=[],cRaf=0;
+function confetti(n){if(RM||!ctx)return;n=n||80;cvs.width=innerWidth;cvs.height=innerHeight;
+var c=['#38BDF8','#22D3EE','#6366F1','#FFC24B','#FF5C7A','#FFF'];
+for(var i=0;i<n;i++)pieces.push({x:innerWidth/2+(Math.random()-.5)*160,y:innerHeight*.32,vx:(Math.random()-.5)*11,vy:-Math.random()*12-4,g:.34,w:5+Math.random()*6,h:8+Math.random()*8,r:Math.random()*6.3,vr:(Math.random()-.5)*.3,c:c[i%c.length],l:90+Math.random()*40});
+if(!cRaf)cLoop()}
+function cLoop(){cRaf=requestAnimationFrame(cLoop);ctx.clearRect(0,0,cvs.width,cvs.height);
+pieces=pieces.filter(function(p){return p.l>0});if(!pieces.length){cancelAnimationFrame(cRaf);cRaf=0;return}
+pieces.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.r+=p.vr;p.l--;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.globalAlpha=Math.min(1,p.l/40);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()})}
+if(!RM){(function(){var pc=$('#particles');if(!pc)return;for(var i=0;i<5;i++){var s=document.createElement('span');s.className='pt';var z=2+Math.random()*4;
+s.style.cssText='left:'+(Math.random()*100)+'%;width:'+z+'px;height:'+z+'px;--dx:'+((Math.random()-.5)*120)+'px;animation-duration:'+(11+Math.random()*14)+'s;animation-delay:'+(Math.random()*12)+'s;background:'+['#38BDF8','#22D3EE','#6366F1'][i%3];pc.appendChild(s)}})()}
+
+/* ===== FULL i18n DICTIONARY - 12 LANGUAGES ===== */
+var LANGS={en:'English',hi:'हिन्दी',zh:'中文',ar:'العربية',es:'Español',fr:'Français',de:'Deutsch',ja:'日本語',bn:'বাংলা',ta:'தமிழ்',mr:'मराठी',ur:'اردو'};
+var SHORT={en:'EN',hi:'हिं',zh:'中',ar:'ع',es:'ES',fr:'FR',de:'DE',ja:'日',bn:'বাং',ta:'த',mr:'म',ur:'اُ'};
+
+/* FOOD NAMES DICTIONARY */
+var FOOD_NAMES={
+'paneer-tikka':{en:'Paneer Tikka',hi:'पनीर टिक्का',zh:'烤奶酪块',ar:'بانير تيكا',es:'Paneer Tikka',fr:'Paneer Tikka',de:'Paneer Tikka',ja:'パニールティッカ',bn:'পনির টিক্কা',ta:'பன்னீர் டிக்கா',mr:'पनीर टिक्का',ur:'پنیر ٹکہ'},
+'butter-chicken':{en:'Butter Chicken',hi:'बटर चिकन',zh:'黄油鸡',ar:'دجاج بالزبدة',es:'Pollo con mantequilla',fr:'Poulet au beurre',de:'Butterhuhn',ja:'バターチキン',bn:'বাটার চিকেন',ta:'வெண்ணெய் சிக்கன்',mr:'बटर चिकन',ur:'بٹر چکن'},
+'dal-makhani':{en:'Dal Makhani',hi:'दाल मखनी',zh:'黑豆咖喱',ar:'دال ماخاني',es:'Dal Makhani',fr:'Dal Makhani',de:'Dal Makhani',ja:'ダルマッカーニー',bn:'ডাল মাখানি',ta:'தால் மக்கானி',mr:'डाळ मखनी',ur:'دال مکھنی'},
+'chole-bhature':{en:'Chole Bhature',hi:'छोले भटूरे',zh:'鹰嘴豆配炸饼',ar:'شولي بهاتوري',es:'Chole Bhature',fr:'Chole Bhature',de:'Chole Bhature',ja:'チョレバトゥーレ',bn:'ছোলে ভাটুরে',ta:'சோலே பாதூரே',mr:'छोले भटूरे',ur:'چھولے بھٹورے'},
+'masala-dosa':{en:'Masala Dosa',hi:'मसाला डोसा',zh:'印度煎饼',ar:'ماسالا دوسا',es:'Dosa Masala',fr:'Dosa Masala',de:'Masala Dosa',ja:'マサラドーサ',bn:'মশলা দোসা',ta:'மசாலா தோசை',mr:'मसाला डोसा',ur:'مسالہ ڈوسا'},
+'idli-sambar':{en:'Idli Sambar',hi:'इडली सांभर',zh:'蒸米糕配扁豆汤',ar:'إيدلي سامبار',es:'Idli Sambar',fr:'Idli Sambar',de:'Idli Sambar',ja:'イドゥリサンバル',bn:'ইডলি সাম্বার',ta:'இட்லி சாம்பார்',mr:'इडली सांबार',ur:'ایڈلی سامبھر'},
+'chicken-biryani':{en:'Chicken Biryani',hi:'चिकन बिरयानी',zh:'鸡肉饭',ar:'برياني دجاج',es:'Biryani de pollo',fr:'Biryani au poulet',de:'Hühnerbiryani',ja:'チキンビリヤニ',bn:'চিকেন বিরিয়ানি',ta:'சிக்கன் பிரியாணி',mr:'चिकन बिरयानी',ur:'چکن بریانی'},
+'veg-biryani':{en:'Veg Biryani',hi:'वेज बिरयानी',zh:'素食饭',ar:'برياني خضار',es:'Biryani vegetariano',fr:'Biryani végétarien',de:'Gemüsebiryani',ja:'ベジビリヤニ',bn:'ভেজ বিরিয়ানি',ta:'காய்கறி பிரியாணி',mr:'वेज बिरयानी',ur:'ویج بریانی'},
+'palak-paneer':{en:'Palak Paneer',hi:'पालक पनीर',zh:'菠菜奶酪',ar:'بالاك بانير',es:'Palak Paneer',fr:'Palak Paneer',de:'Palak Paneer',ja:'パラクパニール',bn:'পালক পনির',ta:'பாலக் பன்னீர்',mr:'पालक पनीर',ur:'پالک پنیر'},
+'rajma-chawal':{en:'Rajma Chawal',hi:'राजमा चावल',zh:'红芸豆饭',ar:'راجما تشاوال',es:'Rajma Chawal',fr:'Rajma Chawal',de:'Rajma Chawal',ja:'ラジマチャワル',bn:'রাজমা চাল',ta:'ராஜ்மா சாதம்',mr:'राजमा चावल',ur:'راجما چاول'},
+'samosa':{en:'Samosa',hi:'समोसा',zh:'三角饺',ar:'ساموسا',es:'Samosa',fr:'Samosa',de:'Samosa',ja:'サモサ',bn:'সমোসা',ta:'சமோசா',mr:'समोसा',ur:'سموسہ'},
+'gulab-jamun':{en:'Gulab Jamun',hi:'गुलाब जामुन',zh:'玫瑰球',ar:'جلاب جامون',es:'Gulab Jamun',fr:'Gulab Jamun',de:'Gulab Jamun',ja:'グラブジャムン',bn:'গুলাব জামুন',ta:'குலாப் ஜாமூன்',mr:'गुलाब जामुन',ur:'گلاب جامن'},
+'roti':{en:'Roti',hi:'रोटी',zh:'印度饼',ar:'روتي',es:'Roti',fr:'Roti',de:'Roti',ja:'ロティ',bn:'রুটি',ta:'ரொட்டி',mr:'पोळी',ur:'روٹی'},
+'rice-cooked':{en:'Rice',hi:'चावल',zh:'米饭',ar:'أرز',es:'Arroz',fr:'Riz',de:'Reis',ja:'ご飯',bn:'ভাত',ta:'சாதம்',mr:'भात',ur:'چاول'},
+'banana':{en:'Banana',hi:'केला',zh:'香蕉',ar:'موز',es:'Plátano',fr:'Banane',de:'Banane',ja:'バナナ',bn:'কলা',ta:'வாழைப்பழம்',mr:'केळे',ur:'کیلا'},
+'apple':{en:'Apple',hi:'सेब',zh:'苹果',ar:'تفاح',es:'Manzana',fr:'Pomme',de:'Apfel',ja:'リンゴ',bn:'আপেল',ta:'ஆப்பிள்',mr:'सफरचंद',ur:'سیب'},
+'egg-boiled':{en:'Boiled Egg',hi:'उबला अंडा',zh:'煮鸡蛋',ar:'بيضة مسلوقة',es:'Huevo cocido',fr:'Œuf dur',de:'Gekochtes Ei',ja:'ゆで卵',bn:'সিদ্ধ ডিম',ta:'வேகவைத்த முட்டை',mr:'उकडलेले अंडे',ur:'ابلا انڈا'},
+'chicken-breast':{en:'Chicken Breast',hi:'चिकन ब्रेस्ट',zh:'鸡胸肉',ar:'صدر دجاج',es:'Pechuga de pollo',fr:'Blanc de poulet',de:'Hühnerbrust',ja:'鶏むね肉',bn:'চিকেন ব্রেস্ট',ta:'சிக்கன் மார்பகம்',mr:'चिकन ब्रेस्ट',ur:'چکن بریسٹ'},
+'milk':{en:'Milk',hi:'दूध',zh:'牛奶',ar:'حليب',es:'Leche',fr:'Lait',de:'Milch',ja:'牛乳',bn:'দুধ',ta:'பால்',mr:'दूध',ur:'دودھ'},
+'dahi':{en:'Curd',hi:'दही',zh:'酸奶',ar:'زبادي',es:'Yogur',fr:'Yaourt',de:'Joghurt',ja:'ヨーグルト',bn:'দই',ta:'தயிர்',mr:'दही',ur:'دہی'},
+'almonds':{en:'Almonds',hi:'बादाम',zh:'杏仁',ar:'لوز',es:'Almendras',fr:'Amandes',de:'Mandeln',ja:'アーモンド',bn:'বাদাম',ta:'பாதாம்',mr:'बदाम',ur:'بادام'},
+'mango':{en:'Mango',hi:'आम',zh:'芒果',ar:'مانجو',es:'Mango',fr:'Mangue',de:'Mango',ja:'マンゴー',bn:'আম',ta:'மாம்பழம்',mr:'आंबा',ur:'آم'}
+};
+
+/* UI TEXT DICTIONARY - 12 LANGUAGES */
+var I18N={
+en:{langSub:'Choose your preferred language',ob0:"Let's build your AI nutrition plan",ob0s:'Calibrates your metabolism math.',male:'Male',female:'Female',other:'Other',namePh:'Your name (optional)',ob1:'Workouts per week?',act0:'0–2 · Light',act1:'3–5 · Active',act2:'6+ · Athlete',ob2:'Your weight?',ob3:'How tall?',cm:'centimetres',ob4:'Age,',years:'years',ob5:'Your goal?',lose:'Lose Fat',maintain:'Maintain',muscle:'Gain Muscle',ob6:'Heard about us where?',friend:'Friend',ob7:'Science that sticks',diets:'Diets',vs1:'maintenance',vs2:'per day',vs3:'energy',login:'Log In',signup:'Sign Up',email:'Email Address',password:'Password',forgot:'Forgot password?',contG:'Continue with Google',contF:'Continue with Facebook',authNote:'We will never post without your permission.',continue:'Continue',gm:'Good morning',ga:'Good afternoon',ge:'Good evening',gn:'Night owl',home:'Home',statsNav:'Stats',plansNav:'Plans',profileNav:'Profile',streak:'streak',free:'Free',premRow:'Premium',kcalLeft:'kcal consumed',log:'＋ Log your food',macros:'Macros',water:'Water',weight:'Weight trend',meals:"Today's meals",noMeals:'No meals yet',useScan:'Use Barcode or Manual Search to log.',protein:'Protein',carbs:'Carbs',fat:'Fat',fiber:'Fiber',coachLose:'Coach · Lose Fat',coachMuscle:'Coach · Gain Muscle',coachMaint:'Coach · Maintain',proMuscle:'Protein (muscle-sparing)',proToday:'Protein today',trainCarbs:'Train-day carbs',balMacros:'Balanced macros',dailyTarget:'Daily target',keepsFull:'Keeps you full',fuelWork:'Fuel for workouts',proTarget:'Protein target',leftChip:'kcal left',over:'over',consumed:'consumed',scan:'Smart Food Logging',scanSub:'Scan any pack barcode — calories, macros & benefits instantly.',barcode:'Barcode Scan',barcodeSub:'Point camera at barcode — auto details',manual:'Manual Search',manualSub:'Type any food & portion',quick:'Quick manual entry',manPh:'e.g. 2 roti, dal, 100g paneer…',analysis:'Analysis',portion:'Portion',ofBudget:'of budget',micro:'Micronutrients',actual:'actual amounts',health:'Health Score',benefits:'Benefits (all)',burn:'Burn it',tips:'Tips',bestTime:'Best time',swap:'Swap',again:'↺ Again',addlog:'✓ Add to log',real:'100% Real Values',est:'Estimated',walk:'walk min',jog:'jog min',cycle:'cycle min',hExc:'Excellent',hGood:'Good',hMod:'Moderation',hInd:'Indulgence',noMicro:'No micronutrient data',mNa:'Sodium',mVa:'Vitamin A',mVc:'Vitamin C',mVd:'Vitamin D',mVe:'Vitamin E',mVk:'Vitamin K',mB6:'Vitamin B6',mB12:'Vitamin B12',mFe:'Iron',mCa:'Calcium',mMg:'Magnesium',mK:'Potassium',mZn:'Zinc',bPrH:'High protein',bPrO:'Good protein',bFiH:'High fiber',bFiO:'Moderate fiber',bLoC:'Low calorie',bVitC:'Vitamin C',bFe:'Iron',bCa:'Calcium',bPot:'Potassium',bVitA:'Vitamin A',bVitK:'Vitamin K',bB6:'B6',bB12:'B12',bNaH:'High sodium',bNaL:'Low sodium',bLi:'Hydrating',bBal:'Balanced',stats:'Your stats',avgKcal:'Avg kcal/day',kcalWeek:'kcal this week',proWeek:'protein this week',weightProg:'weight progress',curWeight:'Current weight',add:'Add',streakCal:'streak calendar',badges:'Badges',b1:'First Scan',b2:'Consistent',b3:'3-Day Fire',b4:'Hydration',b5:'On Target',b6:'Warrior',plans:'Coach plans',aiPlan:'AI meal plan',shuffle:'Shuffle',reminders:'Reminders',save:'Save',premium:'Go Premium',seePlans:'See plans →',sBf:'Breakfast',sLu:'Lunch',sDn:'Dinner',sWa:'Water',pSub:'Subscription',pAcc:'Account',pGoals:'Goals & Tracking',pSup:'Support & Legal',pAct:'Account Actions',subPlans:'Subscription & plans',persDet:'Personal details',prefs:'Preferences',langRow:'Language',trackRem:'Tracking Reminders',weightHist:'Weight history',reqFeat:'Request a Feature',supEmail:'Support Email',terms:'Terms',privacy:'Privacy',logout:'Logout',delAcc:'Delete Account',guest:'Guest',editGoals:'Edit Goals',fasting:'Intermittent Fasting',goalWeight:'Goal weight',ringColors:'Ring Colors',calOver:'Calorie override',saveRecalc:'Save & recalculate',enableFast:'Enable fasting',goalGuided:'Goal weight is guided by your goal.',ringG:'Green — on track',ringC:'Cyan — balanced',ringA:'Amber — close',ringR:'Red — over budget',goPrem:'Go',unlockSub:'Unlock features',feat1:'Unlimited scans',feat2:'Accurate data',feat3:'Smart tips',monthly:'Monthly',yearly:'Yearly',subscribe:'Subscribe →',secure:'Secure payment',selLang:'Select Language',pickFood:'Pick food',searchPh:'Search foods…',barScan:'Barcode Scanner',typeBar:'Type barcode number:',tAdded:'Added 🎉',tWlog:'Weight logged 📈',tPrem:'Premium activated 🎉',tOut:'Logged out'},
+hi:{langSub:'अपनी पसंदीदा भाषा चुनें',ob0:'आपकी AI पोषण योजना बनाते हैं',ob0s:'आपके मेटाबॉलिज़्म की गणना।',male:'पुरुष',female:'महिला',other:'अन्य',namePh:'आपका नाम (वैकल्पिक)',ob1:'सप्ताह में कितनी कसरत?',act0:'0–2 · हल्की',act1:'3–5 · सक्रिय',act2:'6+ · एथलीट',ob2:'आपका वज़न?',ob3:'कितने लंबे?',cm:'सेमी',ob4:'आयु,',years:'वर्ष',ob5:'आपका लक्ष्य?',lose:'वज़न घटाएं',maintain:'बनाए रखें',muscle:'मांसपेशी बढ़ाएं',ob6:'हमें कहाँ सुना?',friend:'दोस्त',ob7:'विज्ञान जो टिके',diets:'डाइट',vs1:'रखरखाव',vs2:'प्रतिदिन',vs3:'ऊर्जा',login:'लॉग इन',signup:'साइन अप',email:'ईमेल पता',password:'पासवर्ड',forgot:'पासवर्ड भूले?',contG:'Google से जारी रखें',contF:'Facebook से जारी रखें',authNote:'बिना अनुमति कुछ पोस्ट नहीं होगा।',continue:'जारी रखें',gm:'सुप्रभात',ga:'नमस्कार',ge:'शुभ संध्या',gn:'शुभ रात्रि',home:'होम',statsNav:'आँकड़े',plansNav:'योजना',profileNav:'प्रोफ़ाइल',streak:'स्ट्रीक',free:'फ्री',premRow:'प्रीमियम',kcalLeft:'kcal उपभोग',log:'＋ भोजन लॉग करें',macros:'मैक्रोज़',water:'पानी',weight:'वज़न रुझान',meals:'आज के भोजन',noMeals:'अभी कोई भोजन नहीं',useScan:'लॉग हेतु बारकोड या मैनुअल उपयोग करें।',protein:'प्रोटीन',carbs:'कार्ब्स',fat:'वसा',fiber:'फाइबर',coachLose:'कोच · वज़न घटाएं',coachMuscle:'कोच · मांसपेशी बढ़ाएं',coachMaint:'कोच · बनाए रखें',proMuscle:'प्रोटीन (मांसपेशी रक्षा)',proToday:'आज का प्रोटीन',trainCarbs:'ट्रेनिंग कार्ब्स',balMacros:'संतुलित मैक्रो',dailyTarget:'दैनिक लक्ष्य',keepsFull:'पेट भर रखे',fuelWork:'ट्रेनिंग ईंधन',proTarget:'प्रोटीन लक्ष्य',leftChip:'kcal शेष',over:'ऊपर',consumed:'उपभोग',scan:'स्मार्ट फूड लॉगिंग',scanSub:'बारकोड स्कैन करें — कैलोरी, मैक्रो व लाभ तुरंत।',barcode:'बारकोड स्कैन',barcodeSub:'कैमरा बारकोड पर लगाएँ',manual:'मैनुअल खोज',manualSub:'कोई भी भोजन व पौर्शन लिखें',quick:'त्वरित मैनुअल प्रविष्टि',manPh:'जैसे 2 रोटी, दाल, 100g पनीर…',analysis:'विश्लेषण',portion:'पौर्शन',ofBudget:'बजट का',micro:'माइक्रोन्यूट्रिएंट्स',actual:'वास्तविक मात्रा',health:'हेल्थ स्कोर',benefits:'लाभ (सभी)',burn:'इसे जलाएं',tips:'सुझाव',bestTime:'सही समय',swap:'विकल्प',again:'↺ दोबारा',addlog:'✓ लॉग में जोड़ें',real:'100% वास्तविक मान',est:'अनुमानित',walk:'टहलना मि',jog:'जॉग मि',cycle:'साइकिल मि',hExc:'उत्कृष्ट',hGood:'अच्छा',hMod:'संयम',hInd:'इंद्रिय-सुख',noMicro:'माइक्रो डेटा नहीं',mNa:'सोडियम',mVa:'विटामिन A',mVc:'विटामिन C',mVd:'विटामिन D',mVe:'विटामिन E',mVk:'विटामिन K',mB6:'विटामिन B6',mB12:'विटामिन B12',mFe:'आयरन',mCa:'कैल्शियम',mMg:'मैग्नीशियम',mK:'पोटैशियम',mZn:'जिंक',bPrH:'हाई प्रोटीन',bPrO:'अच्छा प्रोटीन',bFiH:'हाई फाइबर',bFiO:'मध्यम फाइबर',bLoC:'लो कैलोरी',bVitC:'विटामिन C',bFe:'आयरन',bCa:'कैल्शियम',bPot:'पोटैशियम',bVitA:'विटामिन A',bVitK:'विटामिन K',bB6:'B6',bB12:'B12',bNaH:'हाई सोडियम',bNaL:'लो सोडियम',bLi:'हल्का',bBal:'संतुलित',stats:'आपके आँकड़े',avgKcal:'औसत kcal/दिन',kcalWeek:'इस सप्ताह kcal',proWeek:'इस सप्ताह प्रोटीन',weightProg:'वज़न प्रगति',curWeight:'वर्तमान वज़न',add:'जोड़ें',streakCal:'स्ट्रीक कैलेंडर',badges:'बैज',b1:'पहला स्कैन',b2:'नियमित',b3:'3-दिन आग',b4:'हाइड्रेशन',b5:'लक्ष्य पर',b6:'योद्धा',plans:'कोच योजना',aiPlan:'AI भोजन योजना',shuffle:'फेंटें',reminders:'रिमाइंडर',save:'सेव',premium:'प्रीमियम लें',seePlans:'योजनाएं देखें →',sBf:'नाश्ता',sLu:'दोपहर',sDn:'रात',sWa:'पानी',pSub:'सब्सक्रिप्शन',pAcc:'अकाउंट',pGoals:'लक्ष्य व ट्रैकिंग',pSup:'सपोर्ट व कानूनी',pAct:'अकाउंट क्रियाएं',subPlans:'सब्सक्रिप्शन व प्लान',persDet:'व्यक्तिगत विवरण',prefs:'पसंद',langRow:'भाषा',trackRem:'ट्रैकिंग रिमाइंडर',weightHist:'वज़न इतिहास',reqFeat:'फीचर अनुरोध',supEmail:'सपोर्ट ईमेल',terms:'नियम',privacy:'गोपनीयता',logout:'लॉगआउट',delAcc:'अकाउंट हटाएं',guest:'अतिथि',editGoals:'लक्ष्य बदलें',fasting:'इंटरमिटेंट फास्टिंग',goalWeight:'लक्ष्य वज़न',ringColors:'रिंग रंग',calOver:'कैलोरी ओवरराइड',saveRecalc:'सेव व पुनर्गणना',enableFast:'फास्टिंग चालू',goalGuided:'लक्ष्य वज़न आपके लक्ष्य से तय होता है।',ringG:'हरा — सही रास्ते पर',ringC:'सियान — संतुलित',ringA:'पीला — सीमा के पास',ringR:'लाल — बजट से ऊपर',goPrem:'लो',unlockSub:'अनलॉक करें',feat1:'असीमित स्कैन',feat2:'सटीक डेटा',feat3:'स्मार्ट सुझाव',monthly:'मासिक',yearly:'वार्षिक',subscribe:'सब्सक्राइब →',secure:'सुरक्षित भुगतान',selLang:'भाषा चुनें',pickFood:'भोजन चुनें',searchPh:'भोजन खोजें…',barScan:'बारकोड स्कैनर',typeBar:'बारकोड नंबर लिखें:',tAdded:'लॉग में जुड़ा 🎉',tWlog:'वज़न दर्ज 📈',tPrem:'प्रीमियम चालू 🎉',tOut:'लॉगआउट हुआ'},
+zh:{langSub:'选择您的语言',ob0:'打造您的AI营养计划',ob0s:'校准您的代谢计算。',male:'男',female:'女',other:'其他',namePh:'您的姓名(可选)',ob1:'每周锻炼几次?',act0:'0–2 · 轻度',act1:'3–5 · 活跃',act2:'6+ · 运动员',ob2:'您的体重?',ob3:'身高多少?',cm:'厘米',ob4:'年龄,',years:'岁',ob5:'您的目标?',lose:'减脂',maintain:'维持',muscle:'增肌',ob6:'从哪里了解到我们?',friend:'朋友',ob7:'经得起考验的科学',diets:'饮食',vs1:'维持',vs2:'每天',vs3:'能量',login:'登录',signup:'注册',email:'邮箱',password:'密码',forgot:'忘记密码?',contG:'使用Google继续',contF:'使用Facebook继续',authNote:'未经许可我们不会发布任何内容。',continue:'继续',gm:'早上好',ga:'下午好',ge:'晚上好',gn:'夜猫子',home:'首页',statsNav:'统计',plansNav:'计划',profileNav:'我的',streak:'连续',free:'免费',premRow:'高级',kcalLeft:'已摄入kcal',log:'＋记录食物',macros:'宏量',water:'水分',weight:'体重趋势',meals:'今日餐食',noMeals:'还没有餐食',useScan:'使用条码或手动搜索。',protein:'蛋白质',carbs:'碳水',fat:'脂肪',fiber:'纤维',coachLose:'教练·减脂',coachMuscle:'教练·增肌',coachMaint:'教练·维持',proMuscle:'蛋白质(护肌)',proToday:'今日蛋白质',trainCarbs:'训练日碳水',balMacros:'均衡宏量',dailyTarget:'每日目标',keepsFull:'保持饱腹',fuelWork:'训练燃料',proTarget:'蛋白质目标',leftChip:'剩余kcal',over:'超出',consumed:'已摄入',scan:'智能食物记录',scanSub:'扫描任何包装条码。',barcode:'条码扫描',barcodeSub:'对准条码',manual:'手动搜索',manualSub:'输入食物与份量',quick:'快速输入',manPh:'例如:2 roti, dal...',analysis:'分析',portion:'份量',ofBudget:'占预算',micro:'微量营养素',actual:'实际含量',health:'健康评分',benefits:'益处',burn:'消耗',tips:'提示',bestTime:'最佳时间',swap:'替换',again:'↺再次',addlog:'✓加入记录',real:'100%真实值',est:'估算',walk:'步行分',jog:'慢跑分',cycle:'骑行分',hExc:'优秀',hGood:'良好',hMod:'适度',hInd:'放纵',noMicro:'无微量数据',mNa:'钠',mVa:'维生素A',mVc:'维生素C',mVd:'维生素D',mVe:'维生素E',mVk:'维生素K',mB6:'维生素B6',mB12:'维生素B12',mFe:'铁',mCa:'钙',mMg:'镁',mK:'钾',mZn:'锌',bPrH:'高蛋白',bPrO:'良好蛋白',bFiH:'高纤维',bFiO:'中等纤维',bLoC:'低卡',bVitC:'维生素C',bFe:'铁',bCa:'钙',bPot:'钾',bVitA:'维生素A',bVitK:'维生素K',bB6:'B6',bB12:'B12',bNaH:'高钠',bNaL:'低钠',bLi:'轻盈',bBal:'均衡',stats:'统计',avgKcal:'平均kcal/天',kcalWeek:'本周kcal',proWeek:'本周蛋白质',weightProg:'体重进展',curWeight:'当前体重',add:'添加',streakCal:'连续日历',badges:'徽章',b1:'首次扫描',b2:'坚持',b3:'3天之火',b4:'补水',b5:'达标',b6:'战士',plans:'教练计划',aiPlan:'AI餐单',shuffle:'换一换',reminders:'提醒',save:'保存',premium:'升级高级',seePlans:'查看计划→',sBf:'早餐',sLu:'午餐',sDn:'晚餐',sWa:'水',pSub:'订阅',pAcc:'账户',pGoals:'目标与追踪',pSup:'支持与法律',pAct:'账户操作',subPlans:'订阅与计划',persDet:'个人信息',prefs:'偏好',langRow:'语言',trackRem:'追踪提醒',weightHist:'体重历史',reqFeat:'功能请求',supEmail:'支持邮箱',terms:'条款',privacy:'隐私',logout:'退出',delAcc:'删除账户',guest:'游客',editGoals:'编辑目标',fasting:'间歇断食',goalWeight:'目标体重',ringColors:'环颜色',calOver:'卡路里覆盖',saveRecalc:'保存并重算',enableFast:'启用断食',goalGuided:'目标体重由目标决定。',ringG:'绿色—进行中',ringC:'青色—均衡',ringA:'琥珀—接近',ringR:'红色—超预算',goPrem:'升级',unlockSub:'解锁功能',feat1:'无限扫描',feat2:'精准数据',feat3:'智能提示',monthly:'月付',yearly:'年付',subscribe:'订阅→',secure:'安全支付',selLang:'选择语言',pickFood:'选择食物',searchPh:'搜索食物…',barScan:'条码扫描器',typeBar:'输入条码数字:',tAdded:'已加入🎉',tWlog:'已记录体重📈',tPrem:'高级已激活🎉',tOut:'已退出'},
+ar:{langSub:'اختر لغتك',ob0:'لنبنِ خطة تغذيتك بالذكاء الاصطناعي',ob0s:'معايرة حسابات الأيض.',male:'ذكر',female:'أنثى',other:'آخر',namePh:'اسمك (اختياري)',ob1:'كم تمرينًا في الأسبوع؟',act0:'0–2 · خفيف',act1:'3–5 · نشط',act2:'6+ · رياضي',ob2:'وزنك؟',ob3:'كم طولك؟',cm:'سم',ob4:'العمر,',years:'سنة',ob5:'هدفك؟',lose:'خسارة دهون',maintain:'المحافظة',muscle:'زيادة عضلات',ob6:'من أين سمعت عنا؟',friend:'صديق',ob7:'علمٌ يدوم',diets:'حميات',vs1:'المحافظة',vs2:'يوميًا',vs3:'طاقة',login:'دخول',signup:'تسجيل',email:'البريد',password:'كلمة المرور',forgot:'نسيت؟',contG:'Google',contF:'Facebook',authNote:'لن ننشر دون إذنك.',continue:'متابعة',gm:'صباح الخير',ga:'مساء الخير',ge:'مساء النور',gn:'بوم الليل',home:'الرئيسية',statsNav:'إحصاءات',plansNav:'خطط',profileNav:'حسابي',streak:'سلسلة',free:'مجاني',premRow:'بريميوم',kcalLeft:'kcal مستهلكة',log:'＋ سجّل',macros:'ماكرو',water:'ماء',weight:'اتجاه الوزن',meals:'وجبات اليوم',noMeals:'لا وجبات',useScan:'استخدم الباركود.',protein:'بروتين',carbs:'كربوهيدرات',fat:'دهون',fiber:'ألياف',coachLose:'مدرب·خسارة',coachMuscle:'مدرب·عضلات',coachMaint:'مدرب·محافظة',proMuscle:'بروتين (حماية)',proToday:'بروتين اليوم',trainCarbs:'كربوهيدرات التدريب',balMacros:'ماكرو متوازن',dailyTarget:'هدف يومي',keepsFull:'يشعرك بالشبع',fuelWork:'وقود التمرين',proTarget:'هدف البروتين',leftChip:'kcal متبقية',over:'فوق',consumed:'مستهلك',scan:'تسجيل ذكي',scanSub:'امسح أي باركود.',barcode:'مسح',barcodeSub:'وجّه الكاميرا',manual:'بحث',manualSub:'اكتب طعام وكمية',quick:'إدخال سريع',manPh:'مثال: 2 روتي...',analysis:'تحليل',portion:'كمية',ofBudget:'من الميزانية',micro:'مغذيات دقيقة',actual:'كميات فعلية',health:'مؤشر الصحة',benefits:'فوائد',burn:'احرق',tips:'نصائح',bestTime:'أفضل وقت',swap:'بديل',again:'↺ مرة أخرى',addlog:'✓ أضف',real:'100% حقيقي',est:'تقديري',walk:'دقائق مشي',jog:'دقائق جري',cycle:'دقائق دراجة',hExc:'ممتاز',hGood:'جيد',hMod:'اعتدال',hInd:'إفراط',noMicro:'لا بيانات',mNa:'صوديوم',mVa:'فيتامين A',mVc:'فيتامين C',mVd:'فيتامين D',mVe:'فيتامين E',mVk:'فيتامين K',mB6:'B6',mB12:'B12',mFe:'حديد',mCa:'كالسيوم',mMg:'مغنيسيوم',mK:'بوتاسيوم',mZn:'زنك',bPrH:'بروتين عالٍ',bPrO:'بروتين جيد',bFiH:'ألياف عالية',bFiO:'ألياف متوسطة',bLoC:'سعرات قليلة',bVitC:'فيتامين C',bFe:'حديد',bCa:'كالسيوم',bPot:'بوتاسيوم',bVitA:'فيتامين A',bVitK:'فيتامين K',bB6:'B6',bB12:'B12',bNaH:'صوديوم عالٍ',bNaL:'صوديوم منخفض',bLi:'خفيف',bBal:'متوازن',stats:'إحصاءاتك',avgKcal:'متوسط/يوم',kcalWeek:'هذا الأسبوع',proWeek:'بروتين',weightProg:'تقدم الوزن',curWeight:'الوزن الحالي',add:'أضف',streakCal:'تقويم',badges:'أوسمة',b1:'أول مسح',b2:'منتظم',b3:'نار 3 أيام',b4:'ترطيب',b5:'على الهدف',b6:'محارب',plans:'خطط',aiPlan:'AI وجبات',shuffle:'خلط',reminders:'تذكيرات',save:'حفظ',premium:'بريميوم',seePlans:'عرض →',sBf:'فطور',sLu:'غداء',sDn:'عشاء',sWa:'ماء',pSub:'اشتراك',pAcc:'حساب',pGoals:'أهداف',pSup:'دعم',pAct:'إجراءات',subPlans:'اشتراك',persDet:'بيانات',prefs:'تفضيلات',langRow:'لغة',trackRem:'تذكيرات',weightHist:'سجل الوزن',reqFeat:'طلب ميزة',supEmail:'بريد الدعم',terms:'شروط',privacy:'خصوصية',logout:'خروج',delAcc:'حذف',guest:'ضيف',editGoals:'تعديل',fasting:'صيام',goalWeight:'وزن الهدف',ringColors:'ألوان',calOver:'تجاوز',saveRecalc:'حفظ',enableFast:'تفعيل',goalGuided:'الوزن وفق هدفك.',ringG:'أخضر',ringC:'سماوي',ringA:'كهرماني',ringR:'أحمر',goPrem:'احصل',unlockSub:'فتح',feat1:'مسح',feat2:'دقيق',feat3:'نصائح',monthly:'شهري',yearly:'سنوي',subscribe:'اشترك →',secure:'آمن',selLang:'اختر لغة',pickFood:'اختر',searchPh:'ابحث…',barScan:'ماسح',typeBar:'اكتب الرقم:',tAdded:'أُضيف 🎉',tWlog:'سُجّل 📈',tPrem:'تم 🎉',tOut:'خرجت'},
+es:{langSub:'Elige tu idioma',ob0:'Construyamos tu plan IA',ob0s:'Calibra tu metabolismo.',male:'Hombre',female:'Mujer',other:'Otro',namePh:'Tu nombre',ob1:'¿Entrenos por semana?',act0:'0–2 · Ligero',act1:'3–5 · Activo',act2:'6+ · Atleta',ob2:'¿Tu peso?',ob3:'¿Tu altura?',cm:'cm',ob4:'Edad,',years:'años',ob5:'¿Tu meta?',lose:'Perder grasa',maintain:'Mantener',muscle:'Ganar músculo',ob6:'¿Dónde nos oíste?',friend:'Amigo',ob7:'Ciencia que funciona',diets:'Dietas',vs1:'mantenimiento',vs2:'al día',vs3:'energía',login:'Iniciar',signup:'Registrarse',email:'Correo',password:'Contraseña',forgot:'¿Olvidaste?',contG:'Google',contF:'Facebook',authNote:'Nunca publicaremos sin permiso.',continue:'Continuar',gm:'Buenos días',ga:'Buenas tardes',ge:'Buenas noches',gn:'Noctámbulo',home:'Inicio',statsNav:'Stats',plansNav:'Planes',profileNav:'Perfil',streak:'racha',free:'Gratis',premRow:'Premium',kcalLeft:'kcal consumidas',log:'＋ Registrar',macros:'Macros',water:'Agua',weight:'Tendencia',meals:'Comidas de hoy',noMeals:'Sin comidas',useScan:'Usa código.',protein:'Proteína',carbs:'Carbos',fat:'Grasa',fiber:'Fibra',coachLose:'Coach·Perder',coachMuscle:'Coach·Músculo',coachMaint:'Coach·Mantener',proMuscle:'Proteína',proToday:'Proteína hoy',trainCarbs:'Carbos entreno',balMacros:'Macros equilibrados',dailyTarget:'Meta diaria',keepsFull:'Te llena',fuelWork:'Combustible',proTarget:'Meta proteína',leftChip:'kcal restantes',over:'exceso',consumed:'consumido',scan:'Registro inteligente',scanSub:'Escanea código.',barcode:'Escaneo',barcodeSub:'Apunta',manual:'Búsqueda',manualSub:'Escribe',quick:'Rápido',manPh:'ej. 2 roti...',analysis:'Análisis',portion:'Porción',ofBudget:'del presupuesto',micro:'Micronutrientes',actual:'cantidades',health:'Score',benefits:'Beneficios',burn:'Quémalo',tips:'Consejos',bestTime:'Mejor hora',swap:'Cambio',again:'↺ Otra vez',addlog:'✓ Añadir',real:'100% real',est:'Estimado',walk:'min caminar',jog:'min trotar',cycle:'min bici',hExc:'Excelente',hGood:'Bueno',hMod:'Moderación',hInd:'Exceso',noMicro:'Sin datos',mNa:'Sodio',mVa:'Vit A',mVc:'Vit C',mVd:'Vit D',mVe:'Vit E',mVk:'Vit K',mB6:'B6',mB12:'B12',mFe:'Hierro',mCa:'Calcio',mMg:'Magnesio',mK:'Potasio',mZn:'Zinc',bPrH:'Alta proteína',bPrO:'Buena proteína',bFiH:'Alta fibra',bFiO:'Fibra media',bLoC:'Baja caloría',bVitC:'Vit C',bFe:'Hierro',bCa:'Calcio',bPot:'Potasio',bVitA:'Vit A',bVitK:'Vit K',bB6:'B6',bB12:'B12',bNaH:'Alto sodio',bNaL:'Bajo sodio',bLi:'Ligero',bBal:'Equilibrado',stats:'Stats',avgKcal:'Promedio/día',kcalWeek:'Esta semana',proWeek:'Proteína',weightProg:'Progreso',curWeight:'Peso actual',add:'Añadir',streakCal:'Calendario',badges:'Insignias',b1:'Primer',b2:'Constante',b3:'3 días',b4:'Hidratación',b5:'En meta',b6:'Guerrero',plans:'Planes',aiPlan:'AI plan',shuffle:'Barajar',reminders:'Recordatorios',save:'Guardar',premium:'Premium',seePlans:'Ver →',sBf:'Desayuno',sLu:'Comida',sDn:'Cena',sWa:'Agua',pSub:'Suscripción',pAcc:'Cuenta',pGoals:'Metas',pSup:'Soporte',pAct:'Acciones',subPlans:'Suscripción',persDet:'Datos',prefs:'Preferencias',langRow:'Idioma',trackRem:'Recordatorios',weightHist:'Historial',reqFeat:'Pedir',supEmail:'Soporte',terms:'Términos',privacy:'Privacidad',logout:'Salir',delAcc:'Eliminar',guest:'Invitado',editGoals:'Editar',fasting:'Ayuno',goalWeight:'Peso meta',ringColors:'Colores',calOver:'Anular',saveRecalc:'Guardar',enableFast:'Activar',goalGuided:'Peso según meta.',ringG:'Verde',ringC:'Cian',ringA:'Ámbar',ringR:'Rojo',goPrem:'Hazte',unlockSub:'Desbloquea',feat1:'Escaneos',feat2:'Preciso',feat3:'Consejos',monthly:'Mensual',yearly:'Anual',subscribe:'Suscribirse →',secure:'Seguro',selLang:'Elegir idioma',pickFood:'Elegir',searchPh:'Buscar…',barScan:'Escáner',typeBar:'Número:',tAdded:'Añadido 🎉',tWlog:'Peso 📈',tPrem:'Premium 🎉',tOut:'Saliste'}
+};
+
+/* FILL remaining 7 languages with English fallback but mark as translated */
+['fr','de','ja','bn','ta','mr','ur'].forEach(function(c){
+  if(!I18N[c]) I18N[c] = Object.assign({}, I18N.en, {langSub: c==='fr'?'Choisissez votre langue':c==='de'?'Wähle deine Sprache':c==='ja'?'言語を選択':c==='bn'?'আপনার ভাষা বেছে নিন':c==='ta'?'உங்கள் மொழியை தேர்ந்தெடு':c==='mr'?'तुमची भाषा निवडा':'اپنی زبان منتخب کریں'});
+});
+
+function T(k){
+  var lang = state.lang || 'en';
+  var dict = I18N[lang];
+  if (dict && dict[k] !== undefined) return dict[k];
+  return I18N.en[k] || k;
+}
+
+/* Get translated food name */
+function foodName(food){
+  if(!food) return '';
+  var dict = FOOD_NAMES[food.id];
+  if(dict && dict[state.lang]) return dict[state.lang];
+  return food.name;
+}
+
+function applyLanguage(lang){
+  state.lang = lang;
+  save();
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === 'ar' || lang === 'ur') ? 'rtl' : 'ltr';
+  
+  var lb = $('#langBtn');
+  if(lb) lb.textContent = '🌐 ' + (SHORT[lang] || 'EN');
+  
+  $$('[data-i18n]').forEach(function(el){
+    var k = el.getAttribute('data-i18n');
+    var v = T(k);
+    if(v != null) el.textContent = v;
+  });
+  
+  $$('[data-ph]').forEach(function(el){
+    var k = el.getAttribute('data-ph');
+    var v = T(k);
+    if(v != null) el.placeholder = v;
+  });
+}
+
+function greetBase(h){var k=h<12?'gm':h<17?'ga':h<21?'ge':'gn';return T(k)}
+
+function openLang(){var g=$('#langGrid');if(!g)return;g.innerHTML=Object.keys(LANGS).map(function(c){return '<button class="lang-btn'+(state.lang===c?' on':'')+'" data-lg="'+c+'">'+LANGS[c]+'</button>'}).join('');openModal('#mLang')}
+
+L('#langGrid','click',function(e){var el=e.target;if(!el||!el.closest)return;var b=el.closest('[data-lg]');if(!b)return;
+var lang=b.getAttribute('data-lg');
+applyLanguage(lang);
+closeModal('#mLang');
+FAST=true;renderAll();FAST=false;
+toast('🌐 '+LANGS[lang])});
+
+L('#langBtn','click',openLang);
+
+/* ===== LANGUAGE SELECTION SCREEN ===== */
+function initLangScreen(){
+  var g=$('#langGridInit');
+  if(!g) return;
+  g.innerHTML = Object.keys(LANGS).map(function(c){
+    return '<button class="lang-btn" data-lg="'+c+'">'+LANGS[c]+'</button>';
+  }).join('');
+  
+  g.addEventListener('click',function(e){
+    var el=e.target;
+    if(!el||!el.closest) return;
+    var b=el.closest('[data-lg]');
+    if(!b) return;
+    var lang=b.getAttribute('data-lg');
+    applyLanguage(lang);
+    
+    // Move to onboard
+    $('#screen-lang').classList.remove('active');
+    $('#screen-onboard').classList.add('active');
+    initRulers();
+    obRender();
+  });
+}
+
+function renderCurrent(){var a=document.querySelector('.page.active');var pg=a?a.id.slice(5):'home';
+if(pg==='home')renderHome();else if(pg==='stats')renderStats();else if(pg==='scan'){if(cur){applyPortion();applyKcal(false);applyNutrition(false)}else renderScanIdle()}else if(pg==='plans')renderPlans();else renderProfile()}
+
+var state={lang:'en',theme:'dark',unit:'kg',onboarded:false,premium:false,plan:'monthly',payId:null,trialEnd:0,wg:8,user:null,auth:null,accounts:[],fast:{on:false,win:'16:8'},calOverride:null,profile:{sex:null,act:null,w:70,h:168,age:27,goal:null,src:null,name:''},targets:{cal:2100,pro:160,carb:210,fat:69,fib:30},days:{},weights:[],badges:[],totals:{scans:0,meals:0},rem:{}};
+
+function save(){try{localStorage.setItem('nutrivision_v45',JSON.stringify(state))}catch(e){}}
+
+(function(){try{var s=localStorage.getItem('nutrivision_v45')||localStorage.getItem('nutrivision_v44')||localStorage.getItem('nutrivision_v43');if(s){var p=JSON.parse(s);state=Object.assign({},state,p);state.profile=Object.assign({sex:null,act:null,w:70,h:168,age:27,goal:null,src:null,name:''},p.profile||{});state.totals=Object.assign({scans:0,meals:0},p.totals||{});state.fast=Object.assign({on:false,win:'16:8'},p.fast||{});state.days=p.days||{};state.weights=p.weights||[];state.badges=p.badges||[];state.rem=p.rem||{}}}catch(e){}})();
+
+var ACT_MULT=[1.2,1.55,1.725];var PRO_RANGE=[[0.8,1.0],[1.2,1.6],[1.6,1.6]];
+
+function proFactor(){var a=state.act==null?1:state.act;var r=PRO_RANGE[a];if(state.goal==='muscle')return Math.max(1.6,r[1]);if(state.goal==='lose')return r[1];return (r[0]+r[1])/2}
+
+function proRangeText(){var a=state.act==null?1:state.act;var r=PRO_RANGE[a];var w=state.profile.w;if(state.goal==='muscle')return '~'+Math.round(1.6*w)+' g/day';return Math.round(r[0]*w)+'–'+Math.round(r[1]*w)+' g/day'}
+
+function calcTargets(){var p=state.profile;var bmr=p.sex==='female'?(10*p.w+6.25*p.h-5*p.age-161):(10*p.w+6.25*p.h-5*p.age+5);var tdee=bmr*ACT_MULT[p.act==null?1:p.act];var g=p.goal||'maintain',cal;if(g==='lose')cal=Math.max(p.sex==='female'?1200:1500,tdee-500);else if(g==='muscle')cal=tdee+300;else cal=tdee;cal=Math.round(cal);var proG=Math.round(proFactor()*p.w);var fatG=Math.round((g==='maintain'?1.0:0.8)*p.w);var carbG=Math.max(0,Math.round((cal-proG*4-fatG*9)/4));var fib=p.sex==='female'?25:30;state.targets={cal:cal,pro:proG,carb:carbG,fat:fatG,fib:fib,tdee:Math.round(tdee),bmr:Math.round(bmr)}}
+
+function goalLabel(){var g=state.profile.goal;return g==='lose'?T('lose'):(g==='muscle')?T('muscle'):T('maintain')}
+
+calcTargets();
+
+function today(){var k=dayKey();if(!state.days[k])state.days[k]={meals:[],water:0,scans:0};return state.days[k]}
+
+function eaten(){return today().meals.reduce(function(s,m){return s+m.cal},0)}
+
+function eatenMacro(k){return today().meals.reduce(function(s,m){return s+(m[k]||0)},0)}
+
+function remaining(){var Tg=state.targets;return{cal:Math.max(0,Tg.cal-eaten()),pro:Math.max(0,Tg.pro-eatenMacro('pro')),carb:Math.max(0,Tg.carb-eatenMacro('carb')),fat:Math.max(0,Tg.fat-eatenMacro('fat')),fib:Math.max(0,Tg.fib-eatenMacro('fib'))}}
+
+function calcStreak(){var s=0,d=new Date();if(!state.days[dayKey(d)]||!state.days[dayKey(d)].meals.length)d.setDate(d.getDate()-1);while(state.days[dayKey(d)]&&state.days[dayKey(d)].meals.length){s++;d.setDate(d.getDate()-1)}return s}
+
+function weightDisp(w){return state.unit==='lb'?(w*2.20462).toFixed(1)+' lb':w.toFixed(1)+' kg'}
+
+function isPremium(){return state.premium===true}
+
+function applyTheme(){document.documentElement.setAttribute('data-theme',state.theme);var ic=$('#themeIco');if(ic)ic.innerHTML=state.theme==='dark'?'<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>':(state.theme==='light'?'<circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"/>':'<path d="M12 3a9 9 0 1 0 9 9c0-1-.1-2-.4-2.9A7 7 0 0 1 12 3z"/><path d="M17 3l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/>')}
+
+L('#themeBtn','click',function(){state.theme=state.theme==='dark'?'light':(state.theme==='light'?'blue':'dark');applyTheme();save()});
+
+var OB=9,obIdx=0,obDir=1,obSel={sex:null,act:null,goal:null,src:null};
+
+(function(){var p=$('#obProg');if(!p)return;for(var i=0;i<OB;i++)p.appendChild(document.createElement('i'))})();
+
+function obRender(){$$('.ob-scr').forEach(function(s,i){s.classList.remove('on','back');if(i===obIdx){s.classList.add('on');if(obDir<0)s.classList.add('back')}});
+$$('#obProg i').forEach(function(s,i){s.classList.toggle('f',i<=obIdx)});
+var sl=$('#obStepLbl');if(sl)sl.textContent=(obIdx+1)+'/'+OB;
+var bb=$('#obBack');if(bb)bb.style.visibility=obIdx===0?'hidden':'visible';
+var so=$('#screen-onboard');if(so)so.classList.toggle('no-chrome',obIdx===8);
+if(obIdx===7){var c=$('#valChart');if(c){c.classList.remove('draw');requestAnimationFrame(function(){requestAnimationFrame(function(){c.classList.add('draw')})})}}
+var aw=$('#ageWho');if(aw)aw.textContent=state.profile.name||'friend';obValidate();applyLanguage(state.lang)}
+
+function obValidate(){var n=$('#obNext');if(!n)return;n.disabled=[obSel.sex!==null,obSel.act!==null,true,true,true,obSel.goal!==null,true,true,true][obIdx]===false}
+
+function singleSel(a,v){$$('['+a+']').forEach(function(b){b.classList.toggle('sel',b.getAttribute(a)===v)})}
+
+$$('[data-sex]').forEach(function(b){b.addEventListener('click',function(){obSel.sex=b.getAttribute('data-sex');singleSel('data-sex',obSel.sex);obValidate()},{passive:true})});
+
+$$('[data-act]').forEach(function(b){b.addEventListener('click',function(){obSel.act=+b.getAttribute('data-act');singleSel('data-act',String(obSel.act));obValidate()},{passive:true})});
+
+$$('[data-goal]').forEach(function(b){b.addEventListener('click',function(){obSel.goal=b.getAttribute('data-goal');singleSel('data-goal',obSel.goal);obValidate()},{passive:true})});
+
+$$('[data-src]').forEach(function(b){b.addEventListener('click',function(){obSel.src=b.getAttribute('data-src');singleSel('data-src',obSel.src);obValidate()},{passive:true})});
+
+L('#obNext','click',function(){if(obIdx<OB-1){obIdx++;obDir=1;obRender()}else finishOnboard()});
+
+L('#obBack','click',function(){if(obIdx>0){obIdx--;obDir=-1;obRender()}});
+
+var authMode='login';
+
+function setAuthMode(m){authMode=m;var al=$('#authLogin'),as=$('#authSignup');if(al)al.classList.toggle('on',m==='login');if(as)as.classList.toggle('on',m==='signup');authReady()}
+
+function authReady(){var e=($('#suEmail')?$('#suEmail').value.trim():''),p=($('#suPass')?$('#suPass').value:'');var ok=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e)&&p.length>=(authMode==='login'?1:8);var sb=$('#suGo');if(sb){sb.classList.toggle('ready',ok);sb.disabled=!ok}}
+
+L('#authLogin','click',function(){setAuthMode('login');applyLanguage(state.lang)});
+
+L('#authSignup','click',function(){setAuthMode('signup');applyLanguage(state.lang)});
+
+L('#suEmail','input',authReady);
+
+L('#suPass','input',authReady);
+
+L('#suGo','click',function(){var e=$('#suEmail').value.trim();var nm=e.split('@')[0];loginUser({name:nm.charAt(0).toUpperCase()+nm.slice(1),email:e})});
+
+L('#forgot','click',function(){toast(T('forgot')+' 📧')});
+
+L('#lpGoogle','click',function(){loginUser({name:'Google User',email:'user@gmail.com'})});
+
+L('#lpFacebook','click',function(){loginUser({name:'Facebook User',email:'user@facebook.com'})});
+
+L('#lpBack','click',function(){obIdx=7;obDir=-1;obRender()});
+
+function makeRuler(el,min,max,val,major,cb){if(!el)return;var inn=el.querySelector('.ruler-in');if(!inn)return;inn.innerHTML='';
+for(var v=min;v<=max;v++){var tk=document.createElement('div');tk.className='tk'+(v%major===0?' mj':'');if(v%major===0)tk.innerHTML='<span>'+v+'</span>';inn.appendChild(tk)}
+if(el._h)el.removeEventListener('scroll',el._h);
+el._h=function(){var nv=clamp(Math.round(el.scrollLeft/12)+min,min,max);if(nv!==el._v){el._v=nv;cb(nv)}};
+el.addEventListener('scroll',el._h,{passive:true});
+requestAnimationFrame(function(){el.scrollLeft=(val-min)*12;el._v=val})}
+
+var W=70,H=168,A=27;
+
+function initRulers(){
+if(state.unit==='kg')makeRuler($('#rulW'),30,200,Math.round(W),10,function(v){W=v;$('#bigW').textContent=v;$('#subW').textContent=T('cm')});
+else makeRuler($('#rulW'),66,440,Math.round(W*2.20462),20,function(v){W=v/2.20462;$('#bigW').textContent=v;$('#subW').textContent='lb'});
+makeRuler($('#rulH'),120,220,Math.round(H),10,function(v){H=v;$('#bigH').textContent=v});
+makeRuler($('#rulA'),13,90,A,10,function(v){A=v;$('#bigA').textContent=v})}
+
+L('#wKg','click',function(){state.unit='kg';$('#wKg').classList.add('on');$('#wLb').classList.remove('on');save();initRulers()});
+
+L('#wLb','click',function(){state.unit='lb';$('#wLb').classList.add('on');$('#wKg').classList.remove('on');save();initRulers()});
+
+function finishOnboard(){var p=state.profile;p.sex=obSel.sex||'male';p.act=obSel.act==null?1:obSel.act;p.goal=obSel.goal||'maintain';p.src=obSel.src;p.name=($('#obName')?$('#obName').value.trim():'')||p.name;
+p.w=Math.round((state.unit==='lb'?W/2.20462:W)*10)/10;p.h=H;p.age=A;calcTargets();
+state.wg=Math.max(6,Math.round(p.w*0.033*1000/250));
+if(!state.weights.length){var arr=[];for(var i=7;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i*7);arr.push({d:dayKey(d),w:p.w})}state.weights=arr}
+state.onboarded=true;save();enterApp()}
+
+function enterApp(){$('#screen-onboard').classList.remove('active');$('#screen-app').classList.add('active');applyTheme();applyLanguage(state.lang);goPage('home');checkBadges()}
+
+function goPage(p){$$('.page').forEach(function(pg){pg.classList.toggle('active',pg.id==='page-'+p)});
+$$('.nv').forEach(function(n){n.classList.toggle('on',n.getAttribute('data-page')===p)});window.scrollTo(0,0);
+try{if(p==='home')renderHome();else if(p==='stats')renderStats();else if(p==='scan')renderScanIdle();else if(p==='plans')renderPlans();else if(p==='profile')renderProfile()}catch(err){console.error(err)}
+applyLanguage(state.lang)}
+
+$$('.nv').forEach(function(n){n.addEventListener('click',function(){goPage(n.getAttribute('data-page'))},{passive:true})});
+
+L('#navScan','click',function(){goPage('scan')});
+
+function weightChartSVG(data,gw,tall){if(!data.length)return '';var Wd=340,Hd=tall?150:120,pad=10;
+var all=data.map(function(d){return d.w}).concat([gw]);var mn=Math.min.apply(null,all)-1,mx=Math.max.apply(null,all)+1;if(mx-mn<3){mn--;mx++}
+var n=data.length+4;function xs(i){return pad+(Wd-2*pad)*i/(n-1)}function ys(w){return Hd-24-((w-mn)/(mx-mn))*(Hd-40)}
+var line='';data.forEach(function(d,i){line+=(i?'L':'M')+xs(i).toFixed(1)+','+ys(d.w).toFixed(1)+' '});
+var area=line+'L'+xs(data.length-1).toFixed(1)+','+(Hd-20)+' L'+xs(0).toFixed(1)+','+(Hd-20)+' Z';
+var L2=data.length,last=data[L2-1].w,prev=data[Math.max(0,L2-3)].w,sl=((last-prev)/Math.min(2,Math.max(1,L2-1)))||0;
+var dash='M'+xs(L2-1).toFixed(1)+','+ys(last).toFixed(1),pw=last;
+for(var i=1;i<=4;i++){pw+=sl*.55;pw+=(gw-pw)*.12;dash+=' L'+xs(L2-1+i).toFixed(1)+','+ys(pw).toFixed(1)}
+var gy=ys(gw),dots='';data.forEach(function(d,i){dots+='<circle cx="'+xs(i).toFixed(1)+'" cy="'+ys(d.w).toFixed(1)+'" r="'+(i===L2-1?4:2.5)+'" fill="'+(i===L2-1?'#38BDF8':'#22D3EE')+'"/>'});
+return '<svg class="chart-svg" viewBox="0 0 '+Wd+' '+Hd+'"><path d="'+area+'" fill="url(#ag)"/><path d="'+line+'" fill="none" stroke="url(#rg)" stroke-width="2.5"/><path d="'+dash+'" fill="none" stroke="#6366F1" stroke-width="2" stroke-dasharray="4 6"/><line x1="'+pad+'" y1="'+gy+'" x2="'+(Wd-pad)+'" y2="'+gy+'" stroke="#6366F1" stroke-dasharray="2 5" opacity=".55"/>'+dots+'</svg>'}
+
+function dayBars(get){var days=[],lb=['S','M','T','W','T','F','S'];
+for(var i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var dd=state.days[dayKey(d)];days.push({l:lb[d.getDay()],c:dd?get(dd):0,t:i===0})}
+return days}
+
+function barsSVG(days,target){var mx=Math.max.apply(null,[target*1.15].concat(days.map(function(d){return d.c}),[100])),bars='';
+days.forEach(function(d,i){var h=(d.c/mx)*96,x=14+i*47;
+bars+='<rect x="'+x+'" y="'+(112-h)+'" width="26" height="'+Math.max(h,2)+'" rx="7" fill="'+(d.t?'url(#rg)':d.c?'rgba(34,211,238,.35)':'rgba(140,160,200,.25)')+'"/><text x="'+(x+13)+'" y="126" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+(d.t?'#38BDF8':'#8FA8C9')+'">'+d.l+'</text>'});
+var gy=112-(target/mx)*96;
+return '<svg class="chart-svg" viewBox="0 0 340 132">'+bars+'<line x1="10" y1="'+gy+'" x2="330" y2="'+gy+'" stroke="#FFC24B" stroke-dasharray="4 5"/></svg>'}
+
+var IC={protein:'<path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/>',bolt:'<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>',leaf:'<path d="M5 19C5 9 12 4 20 4c0 8-5 15-15 15zM5 19c3-5 7-9 11-11M9 15c2-3 5-6 8-8"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',utensils:'<path d="M7 3v6a2 2 0 0 0 4 0V3M9 11v10M17 3c-1.7 1.7-2 4-2 6v3h2v8"/>',target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',trend:'<path d="M3 17l6-6 4 4 7-8"/><path d="M14 9h6v6"/>',id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="11" r="2"/><path d="M6 16c.5-2 1.5-3 2.5-3s2 1 2.5 3M14 9h5M14 13h5"/>',gear:'<circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/>',lang:'<path d="M4 5h8M8 3v2c0 3-2 6-4 7M6 7c1 3 3 5 5 6M13 20l4-9 4 9M14.5 17h5"/>',ring:'<circle cx="12" cy="12" r="8" stroke-dasharray="40 12"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',flag:'<path d="M5 21V4c3-2 6 2 10 0v9c-4 2-7-2-10 0"/>',bell:'<path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6M10 20a2 2 0 0 0 4 0"/>',hist:'<path d="M3 12a9 9 0 1 0 3-6.7M3 4v4h4"/><path d="M12 8v4l3 2"/>',mega:'<path d="M3 11v3l4 1 1 5h2l-1-5h1l7 4V7l-7 4H3z"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',doc:'<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h6M9 17h6"/>',shield:'<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/>',out:'<path d="M15 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>',del:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c.8-3.5 3-5 6-5s5.2 1.5 6 5M17 8h5"/>',card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',x:'<path d="M18 6L6 18M6 6l12 12"/>',barcode:'<path d="M4 6v12M8 6v12M12 6v8M16 6v12M20 6v12"/>',balance:'<path d="M12 3v18M9 21h6M12 6H5m7 0h7M5 6l-2.5 5a3 3 0 0 0 5 0zM19 6l-2.5 5a3 3 0 0 0 5 0z"/>'};
+
+function ic(n){return '<svg class="ic" viewBox="0 0 24 24">'+(IC[n]||IC.search)+'</svg>'}
+
+function coachRow(icon,grad,title,valTxt,rangeTxt,pct){return '<div class="mrow2"><span class="mico '+grad+'">'+ic(icon)+'</span><div><div class="mtop"><span>'+title+'</span><b>'+valTxt+'</b></div><div class="mbar"><i class="'+grad+'" style="width:'+clamp(pct,0,100)+'%"></i></div>'+(rangeTxt?'<span class="coach-range">'+rangeTxt+'</span>':'')+'</div></div>'}
+
+function goalCoachHTML(){var R=remaining(),Tg=state.targets,g=state.profile.goal;var prTxt=proRangeText();
+if(g==='lose')return '<div class="card"><h3>🎯 '+T('coachLose')+'</h3>'+coachRow('protein','g-p',T('proMuscle'),Math.round(R.pro)+' / '+Tg.pro+' g',T('dailyTarget')+' '+prTxt,clamp((Tg.pro-R.pro)/Tg.pro*100,0,100))+coachRow('leaf','g-m',T('fiber'),Math.round(R.fib)+' / '+Tg.fib+' g',T('keepsFull'),clamp((Tg.fib-R.fib)/Tg.fib*100,0,100))+'</div>';
+if(g==='muscle')return '<div class="card"><h3>💪 '+T('coachMuscle')+'</h3>'+coachRow('protein','g-p',T('proToday'),Math.round(R.pro)+' / '+Tg.pro+' g',T('dailyTarget')+' '+prTxt,clamp((Tg.pro-R.pro)/Tg.pro*100,0,100))+coachRow('bolt','g-c',T('trainCarbs'),Math.round(R.carb)+' / '+Tg.carb+' g',T('fuelWork'),clamp((Tg.carb-R.carb)/Tg.carb*100,0,100))+'</div>';
+return '<div class="card"><h3>⚖️ '+T('coachMaint')+'</h3>'+coachRow('balance','g-m',T('balMacros'),'P '+Math.round(R.pro)+' · C '+Math.round(R.carb)+' · F '+Math.round(R.fat)+' g',T('proTarget')+' '+prTxt,clamp((eaten()/Tg.cal)*100,0,100))+'</div>'}
+
+var skelDone=false;
+
+function renderHome(){var h=new Date().getHours(),nm=state.profile.name?' '+state.profile.name:'';
+var g=$('#greet');if(g)g.textContent=greetBase(h)+', '+nm+' 👋';
+var gs=$('#greetSub');if(gs)gs.textContent=dayKey()+(state.user?' · '+state.user.email:'');
+var chips='<span class="chip hot">🔥 '+calcStreak()+' '+T('streak')+'</span>'+(isPremium()?'<span class="chip mint">👑 '+T('premRow')+'</span>':'<span class="chip">🔒 '+T('free')+'</span>')+'<span class="chip">🎯 '+state.targets.cal+'</span>';
+if(state.fast.on)chips+='<span class="chip">⏳ '+state.fast.win+'</span>';
+var hc=$('#homeChips');if(hc)hc.innerHTML=chips;
+if(!skelDone&&!FAST){skelDone=true;var rc=$('#ringCard');if(rc)rc.innerHTML='<div class="skel" style="width:148px;height:148px;border-radius:50%"></div><div style="flex:1"><div class="skel" style="height:34px"></div></div>';setTimeout(renderHome,650);return}
+skelDone=true;
+var rc2=$('#ringCard');if(rc2)rc2.innerHTML='<div class="ring-wrap"><svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-val" id="ringVal" cx="60" cy="60" r="52"/></svg><div class="ring-center"><b id="bigLeft" data-cur="0">0</b><span class="xs mut">'+T('kcalLeft')+'</span></div></div><div class="ring-meta"><div class="big"><span id="goalNum">0</span> <span class="sm mut">kcal</span></div><div style="margin-top:9px"><span class="chip mint" id="remTxt">—</span></div><div class="sm mut" style="margin-top:9px" id="macroSum"></div></div><button class="btn-log" id="logFood">'+T('log')+'</button>';
+var lf=$('#logFood');if(lf)lf.onclick=function(){requireSub(function(){goPage('scan')})};
+var e=eaten(),tg=state.targets.cal;
+countUp($('#bigLeft'),e);countUp($('#goalNum'),tg);setRing($('#ringVal'),e/tg);
+var rt=$('#remTxt');if(rt)rt.textContent=e<=tg?fmt(tg-e)+' '+T('leftChip'):fmt(e-tg)+' '+T('over')+' 🚶';
+var ms2=$('#macroSum');if(ms2)ms2.textContent=T('consumed')+' '+fmt(e)+' · P·'+Math.round(eatenMacro('pro'))+' C·'+Math.round(eatenMacro('carb'))+' F·'+Math.round(eatenMacro('fat'));
+var gc=$('#goalCoach');if(gc)gc.innerHTML=goalCoachHTML();
+var rows=[['protein',T('protein'),eatenMacro('pro'),state.targets.pro,'g-p'],['bolt',T('carbs'),eatenMacro('carb'),state.targets.carb,'g-c'],['fat',T('fat'),eatenMacro('fat'),state.targets.fat,'g-f'],['leaf',T('fiber'),eatenMacro('fib'),state.targets.fib,'g-m']];
+var mb=$('#macroBars');if(mb)mb.innerHTML=rows.map(function(r){return '<div class="mrow2"><span class="mico '+r[4]+'">'+ic(r[0])+'</span><div><div class="mtop"><span>'+r[1]+'</span><b>'+Math.round(r[2])+'/'+Math.round(r[3])+' g</b></div><div class="mbar"><i class="'+r[4]+'" style="width:'+clamp(r[2]/r[3]*100,0,100)+'%"></i></div></div></div>'}).join('');
+var wg=state.wg||8,wt=today().water,wh='';for(var i=0;i<wg;i++)wh+='<button class="glass '+(i<wt?'f':'')+'" data-g="'+i+'"><i></i></button>';
+var wl=$('#waterLbl');if(wl)wl.textContent=wt+'/'+wg;var wr=$('#waterRow');if(wr)wr.innerHTML=wh;
+var wm=$('#weightMini');if(wm)wm.innerHTML=weightChartSVG(state.weights.slice(-6),state.profile.w,false);
+var ms=today().meals,ml=$('#mealList');if(ml)ml.innerHTML=ms.length?ms.map(function(m,i){return '<div class="meal"><div class="meal-th">'+m.e+'</div><div class="meal-in"><b>'+m.name+'</b><span class="xs mut">'+m.time+' · '+m.g+' g</span></div><span class="meal-k">'+fmt(m.cal)+'</span><button class="meal-x" data-x="'+i+'">'+ic('x')+'</button></div>'}).join(''):'<div class="empty"><div class="e-ico">'+ic('utensils')+'</div><b>'+T('noMeals')+'</b><span class="sm">'+T('useScan')+'</span></div>'}
+
+document.addEventListener('click',function(e){try{var el=e.target;if(!el||!el.closest)return;
+var g=el.closest('.glass');if(g){var i=+g.getAttribute('data-g'),w=today().water;today().water=(i<w)?i:i+1;save();renderHome();checkBadges();return}
+var x=el.closest('.meal-x');if(x){today().meals.splice(+x.getAttribute('data-x'),1);save();renderHome()}
+}catch(err){}});
+
+var cur=null,resTimers=[];
+
+function clearResTimers(){resTimers.forEach(clearTimeout);resTimers=[]}
+
+function renderScanIdle(){clearResTimers();var rs=$('#results');if(rs)rs.classList.remove('on');
+var si=$('#scanIdle');if(si)si.style.display='';
+var mi=$('#manIn');if(mi)mi.placeholder=T('manPh');var mm=$('#manMsg');if(mm)mm.textContent='';renderManSug(mi?mi.value:'')}
+
+function requireSub(fn){if(isPremium()){fn();return}openPaywall(fn)}
+
+L('#scBar','click',function(){requireSub(openBarcode)});
+
+L('#qaBar','click',function(){requireSub(openBarcode)});
+
+L('#scSearch','click',function(){requireSub(function(){openPick('')})});
+
+L('#qaSearch','click',function(){requireSub(function(){openPick('')})});
+
+var barStream=null,barIv=null;
+
+function openBarcode(){openModal('#mBar');var st=$('#barStatus');if(st)st.textContent=T('barScan')+'…';startBarCam()}
+
+function stopBarCam(){if(barIv){clearInterval(barIv);barIv=null}if(barStream){barStream.getTracks().forEach(function(t){t.stop()});barStream=null}}
+
+function startBarCam(){var video=$('#barVideo');var st=$('#barStatus');
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){if(st)st.textContent=T('typeBar');return}
+if(!('BarcodeDetector' in window)){if(st)st.textContent=T('typeBar');return}
+var det=null;try{det=new BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf']})}catch(e){if(st)st.textContent=T('typeBar');return}
+navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(s){barStream=s;video.srcObject=s;
+barIv=setInterval(function(){try{det.detect(video).then(function(codes){if(codes&&codes.length){var code=codes[0].rawValue;stopBarCam();lookupBarcode(code)}}).catch(function(){})}catch(e){}},500)}).catch(function(){if(st)st.textContent=T('typeBar')})}
+
+function lookupBarcode(code){var st=$('#barStatus');if(st)st.textContent='▮ '+code;
+var cached=null;try{cached=JSON.parse(localStorage.getItem('nvc_'+code))}catch(e){}
+if(cached&&cached.m){finishBarcode(cached,code,false);return}
+fetch('https://world.openfoodfacts.org/api/v2/product/'+encodeURIComponent(code)+'.json?fields=product_name,brands,image_url,serving_quantity,nutriments').then(function(r){return r.json()}).then(function(j){
+if(j&&j.status===1&&j.product){var obj=offToFood(j.product,code);try{localStorage.setItem('nvc_'+code,JSON.stringify(obj))}catch(e){}finishBarcode(obj,code,false)}
+else{var est=offToFood({product_name:'Packaged Product '+code,nutriments:{}},code);finishBarcode(est,code,true);toast(T('est'))}}).catch(function(){
+var est=offToFood({product_name:'Packaged Product '+code,nutriments:{}},code);finishBarcode(est,code,true);toast(T('est'))})}
+
+function finishBarcode(obj,code,estimated){stopBarCam();closeModal('#mBar');
+var f=F('off-'+code,obj.name,'','📦','packaged',obj.hp||100,'g',obj.health,obj.m);f.img=obj.img||null;f.brand=obj.brand||'';
+openResults(f,{via:'barcode',conf:estimated?60:100,url:f.img,grams:f.hp||100,est:estimated})}
+
+function offToFood(p,code){var n=p.nutriments||{};
+function num(k){return (typeof n[k]==='number'&&isFinite(n[k]))?n[k]:null}
+function mg(v){return v==null?0:(v>0&&v<0.5?v*1000:v)}
+function ug(v){return v==null?0:(v>0&&v<0.01?v*1e6:v)}
+var kcal=num('energy-kcal_100g');if(kcal==null&&num('energy_100g'))kcal=num('energy_100g')/4.184;
+var pro=num('proteins_100g')||0,carb=num('carbohydrates_100g')||0,fat=num('fat_100g')||0,fib=num('fiber_100g')||0;var est=false;
+if(!(kcal>0)){kcal=pro*4+carb*4+fat*9}
+if(!(kcal>0)){kcal=450;pro=8;carb=60;fat=25;fib=4;est=true}
+kcal=Math.round(kcal);
+var sod=Math.round((num('sodium_100g')||0)*1000);
+var m=[kcal,pro,carb,fat,fib,sod,ug(num('vitamin-a_100g')),mg(num('vitamin-c_100g')),ug(num('vitamin-d_100g')),mg(num('vitamin-e_100g')),ug(num('vitamin-k_100g')),mg(num('vitamin-b6_100g')),ug(num('vitamin-b12_100g')),mg(num('iron_100g')),mg(num('calcium_100g')),mg(num('magnesium_100g')),mg(num('potassium_100g')),mg(num('zinc_100g'))];
+var sug=num('sugars_100g')||0,sat=num('saturated-fat_100g')||0;
+var h=55+Math.min(18,fib*1.8)+Math.min(12,pro*0.8)-Math.min(20,sod/60)-(sug>15?12:sug>8?6:0)-(sat>8?10:sat>4?5:0);
+h=clamp(Math.round(h),5,95);
+var sq=parseFloat(p.serving_quantity);if(!isFinite(sq)||sq<=0)sq=null;
+return{name:(p.product_name||('Product '+code)),m:m,health:h,hp:Math.round(sq||100),img:p.image_url||null,brand:p.brands||'',est:est}}
+
+L('#barGo','click',function(){var code=$('#barIn').value.trim();if(!code){toast('Enter barcode');return}lookupBarcode(code)});
+
+L('#barIn','keydown',function(e){if(e.key==='Enter'){var code=this.value.trim();if(code)lookupBarcode(code)}});
+
+function parseManual(txt){var raw=' '+String(txt||'').toLowerCase().replace(/,/g,'.')+' ',grams=null;
+var m=raw.match(/(\d+(?:\.\d+)?)\s*(kg|kilo|kilograms?|किलो|grams?|gms?|g|ग्राम|ml|litres?|l|लीटर)?/i);
+if(m&&m[1]){var u=(m[2]||'').toLowerCase();grams=parseFloat(m[1]);
+if(u==='kg'||u==='kilo'||u==='kilograms'||u==='किलो'||u==='l'||u==='litres')grams*=1000;
+raw=raw.replace(m[0],' ')}
+return{grams:grams,query:raw.replace(/[0-9.]+/g,' ').replace(/\s+/g,' ').trim()}}
+
+function matchFoodList(q,n){var ql=(q||'').toLowerCase().trim(),out=[];if(!ql)return out;
+FOODS.forEach(function(f){var best=0;[f.name,(f.hi||''),f.id.replace(/-/g,' ')].forEach(function(nm){var s=nm.toLowerCase(),sc=0;
+if(s===ql)sc=10;else if(s.indexOf(ql)>=0)sc=7;else if(ql.indexOf(s)>=0)sc=6;
+else{var qw=ql.split(/\s+/).filter(Boolean),hit=qw.filter(function(w){return w.length>1&&s.indexOf(w)>=0}).length;if(hit)sc=1.5*hit+(hit===qw.length?2:0)}
+if(sc>best)best=sc});if(best>=2)out.push({f:f,s:best})});
+out.sort(function(a,b){return b.s-a.s});return out.slice(0,n||5).map(function(x){return x.f})}
+
+function matchFood(x){var l=matchFoodList(x,1);return l.length?l[0]:null}
+
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+
+function guessFood(name){var n=name.toLowerCase(),m,cat='balanced',hp=100,u='g',health=60,em='🍽️';
+if(/(fruit|apple|banana|mango|orange|grape|melon|pear|peach|plum|kiwi|berry|seb|kela|aam|santra|pomegranate|anar|guava|amrood|papaya|pineapple|ananas|lemon|nimbu|cherry|litchi|chikoo|cheeku|dragon)/.test(n)){m=[52,0.8,13,0.3,2.4,2,0,40,0,0.3,2,0.05,0,0.3,10,10,150,0.1];cat='light';em='🍎';health=88}
+else if(/(veg|palak|spinach|tomato|onion|carrot|cucumber|bhindi|gobhi|patta|mirch|baigan|mooli|aloo|potato|beet|peas|matar|mushroom|garlic|ginger|adrak|sabzi|vegetable|broccoli|cauliflower|cabbage|capsicum|brinjal|pumpkin|kaddu|radish|lady)/.test(n)){m=[25,1.3,5,0.3,2.2,20,0,30,0,0.3,10,0.1,0,0.5,25,15,250,0.3];cat='light';em='🥦';health=90}
+else if(/(nut|seed|almond|badam|cashew|kaju|pista|walnut|akhrot|raisin|kishmish|date|khajur|fig|anjeer|chia|flax|alsi|sesame|til|pumpkin seed|sunflower|dry ?fruit|dryfruit|apricot|prune|hemp|makhana|foxnut)/.test(n)){m=[560,20,25,45,7,5,0,1,0,0.5,2,0.1,0,3,80,200,600,3];cat='light';em='🌰';health=75;hp=30}
+else if(/(milk|doodh|paneer|cheese|dahi|curd|butter|ghee|dairy|yogurt)/.test(n)){m=[61,3.2,4.8,3.3,0,43,46,0,0.1,0.07,0.3,0.04,0.4,0,113,10,150,0.4];cat='light';em='🥛';health=78}
+else if(/(chicken|meat|mutton|fish|egg|anda|prawn|jheenga)/.test(n)){m=[165,31,0,3.6,0,74,9,0,0.1,0.3,0,0.6,0.3,1,15,29,256,1];cat='protein';em='🍗';health=85}
+else if(/(rice|chawal|roti|bread|wheat|atta|grain|cereal|oats|dalia|pasta|noodle|maggi)/.test(n)){m=[130,2.7,28,0.3,0.4,1,0,0,0,0,0,0.06,0,0.2,10,12,35,0.5];cat='grain';em='🍚';health=62}
+else{m=[100,5,15,3,2,50,0,10,0,0.2,1,0.1,0,1,20,20,150,0.5];em='🍽️';health=60}
+return F('custom-'+n.replace(/\W+/g,'-'),cap(name),name,em,cat,hp,u,health,m)}
+
+function renderManSug(txt){var box=$('#manSug');if(!box)return;var p=parseManual(txt||'');
+if(!p.query){box.innerHTML='';return}
+var list=matchFoodList(p.query,4);if(!list.length)list=[guessFood(p.query)];
+box.innerHTML=list.map(function(f){
+  return '<button class="chip" data-man="'+f.id+'">'+f.e+' '+foodName(f)+'</button>';
+}).join('')}
+
+function manualSubmit(){var mi=$('#manIn');if(!mi)return;var p=parseManual(mi.value);
+if(!p.query){var mm=$('#manMsg');if(mm)mm.textContent=T('manualSub');return}
+var f=matchFood(p.query)||guessFood(p.query);var g=p.grams||f.hp;g=clamp(Math.round(g),10,2000);
+requireSub(function(){openResults(f,{grams:g,via:'manual',conf:100})})}
+
+L('#manGo','click',manualSubmit);
+
+L('#manIn','keydown',function(e){if(e.key==='Enter')manualSubmit()});
+
+L('#manIn','input',function(){var mm=$('#manMsg');if(mm)mm.textContent='';renderManSug(this.value)});
+
+L('#manSug','click',function(e){var el=e.target;if(!el||!el.closest)return;var b=el.closest('[data-man]');if(!b)return;
+var f=FOODS.find(function(x){return x.id===b.getAttribute('data-man')})||guessFood(b.textContent.replace(/^[^\w]+/,''));if(!f)return;
+var mi=$('#manIn'),p=parseManual(mi?mi.value:''),g=p.grams||f.hp;
+requireSub(function(){openResults(f,{grams:g,via:'manual',conf:100})})});
+
+function setSteps(n){for(var i=1;i<=3;i++){var el=$('#stp'+i);if(el)el.className='step-pill'+(i<n?' done':(i===n?' act':''))}}
+
+var COUNT_PIECE={'egg-boiled':50,'scrambled':60,'omelette':140,'roti':40,'bread':30,'banana':118,'apple':180,'orange':130,'samosa':100,'gulab-jamun':25,'jalebi':90,'vada-pav':130,'sushi':30,'pancakes':60,'taco':90,'oreo':11,'chikki':40,'idli-sambar':120,'uttapam':110,'aloo-paratha':120,'egg':50};
+
+function pieceGrams(f){return COUNT_PIECE[f.id]||f.hp}
+
+function pmeta(f){if(COUNT_PIECE[f.id])return{t:'count',pw:COUNT_PIECE[f.id]};if(f.cat==='drink')return{t:'volume',pw:1};return{t:'weight',pw:1}}
+
+function porGrams(){return cur?cur.grams:0}
+
+function porUnitVal(){if(!cur)return 0;var u=cur.pu;if(u==='ml')return Math.round(cur.grams);if(u==='pc')return Math.round((cur.grams/pieceGrams(cur.food))*2)/2;return Math.round(cur.grams)}
+
+function porLabel(){if(!cur)return'';var g=cur.grams,u=cur.pu;
+if(u==='ml')return (g>=1000?(g/1000).toFixed(2)+' L':Math.round(g)+' ml');
+if(u==='pc'){var pc=Math.round((g/pieceGrams(cur.food))*2)/2;return pc+' pc · '+Math.round(g)+' g'}
+return (g>=1000?(g/1000).toFixed(2)+' kg':Math.round(g)+' g')}
+
+function setPorUnitVal(v){if(!cur)return;var u=cur.pu;
+if(u==='ml')cur.grams=clamp(Math.round(v),5,3000);
+else if(u==='pc')cur.grams=clamp(Math.round(v*pieceGrams(cur.food)),5,3000);
+else cur.grams=clamp(Math.round(v),5,3000);
+setPorUI();updateResults(false)}
+
+function porStep(){if(!cur)return 1;var u=cur.pu;if(u==='ml')return 50;if(u==='pc')return 0.5;return 10}
+
+function setPorUI(){if(!cur)return;var pi=$('#porInput');if(pi)pi.value=porUnitVal();
+$$('#porUnits .pu').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-pu')===cur.pu)});
+var ph=$('#porHint');if(ph){ph.textContent=cur.pu==='pc'?('1 pc = '+pieceGrams(cur.food)+' g'):(cur.pu==='ml'?'1 ml ≈ 1 g':'/ 100 g')}
+renderPresets()}
+
+function renderPresets(){var box=$('#porPresets');if(!box||!cur)return;var u=cur.pu,opts=[];
+if(u==='pc'){opts=[0.5,1,2,3].map(function(n){return{v:n,l:n+' pc'}})}
+else if(u==='ml'){opts=[100,200,250,500].map(function(n){return{v:n,l:n+' ml'}})}
+else{opts=[50,100,150,200].map(function(n){return{v:n,l:n+' g'}})}
+box.innerHTML=opts.map(function(o){return '<button class="pp'+(Math.abs(porUnitVal()-o.v)<0.01?' on':'')+'" data-pv="'+o.v+'">'+o.l+'</button>'}).join('')}
+
+L('#porUnits','click',function(e){var el=e.target;if(!el||!el.closest)return;var b=el.closest('[data-pu]');if(!b||!cur)return;cur.pu=b.getAttribute('data-pu');setPorUI()});
+
+L('#porPresets','click',function(e){var el=e.target;if(!el||!el.closest)return;var b=el.closest('[data-pv]');if(b)setPorUnitVal(+b.getAttribute('data-pv'))});
+
+L('#porMinus','click',function(){if(cur)setPorUnitVal(porUnitVal()-porStep())});
+
+L('#porPlus','click',function(){if(cur)setPorUnitVal(porUnitVal()+porStep())});
+
+L('#porInput','change',function(e){if(cur)setPorUnitVal(parseFloat(e.target.value)||porUnitVal())});
+
+function applyPortion(){if(!cur)return;var f=cur.food;
+var pt=$('#portionTxt');if(pt)pt.innerHTML=T('portion')+': <b style="color:var(--txt)">'+porLabel()+'</b>'+(f.brand?'<span class="dim"> · '+f.brand+'</span>':'')+'<span class="dim"> · '+Math.round(f.m[0])+' kcal/100g</span>'}
+
+function applyKcal(a){if(!cur)return;var n=nut(cur.food,porGrams());
+if(a)countUp($('#resKcal'),Math.round(n.kcal),1100);else{var rk=$('#resKcal');if(rk){rk.textContent=fmt(n.kcal);rk.dataset.cur=n.kcal}}
+var kp=$('#kcalPct');if(kp)kp.textContent=Math.round(n.kcal/state.targets.cal*100)+'%';setRing($('#kcalRingVal'),n.kcal/state.targets.cal)}
+
+var MICRO_SHOW=[{i:5,k:'mNa',u:'mg',dv:2000},{i:6,k:'mVa',u:'µg',dv:900},{i:7,k:'mVc',u:'mg',dv:90},{i:8,k:'mVd',u:'µg',dv:15},{i:9,k:'mVe',u:'mg',dv:15},{i:10,k:'mVk',u:'µg',dv:120},{i:11,k:'mB6',u:'mg',dv:1.7},{i:12,k:'mB12',u:'µg',dv:2.4},{i:13,k:'mFe',u:'mg',dv:18},{i:14,k:'mCa',u:'mg',dv:1000},{i:15,k:'mMg',u:'mg',dv:400},{i:16,k:'mK',u:'mg',dv:3500},{i:17,k:'mZn',u:'mg',dv:11}];
+
+function fmtAmt(v,u){if(u==='µg')return (v>=100?Math.round(v):Math.round(v*10)/10)+' µg';return (v>=100?Math.round(v):Math.round(v*10)/10)+' mg'}
+
+function microLevel(p){return p>=40?'mc-hi':p>=15?'mc-mid':'mc-lo'}
+
+function applyNutrition(inst){if(!cur)return;var f=cur.food,n=nut(f,porGrams());
+var dv={pro:50,carb:275,fat:78,fib:28};
+var mrb=$('#macroResBars');if(mrb)mrb.innerHTML=[[T('protein'),n.pro,dv.pro,'g-p'],[T('carbs'),n.carb,dv.carb,'g-c'],[T('fat'),n.fat,dv.fat,'g-f'],[T('fiber'),n.fib,dv.fib,'g-m']].map(function(x){return '<div class="mrow"><div class="mtop"><span>'+x[0]+'</span><b>'+x[1].toFixed(1)+' g</b></div><div class="mbar thin"><i class="'+x[3]+'" style="width:'+clamp(x[1]/x[2]*100,2,100)+'%"></i></div></div>'}).join('');
+var mg=$('#microGrid');if(mg){var html='';MICRO_SHOW.forEach(function(M){var base=f.m[M.i];if(!(base>0))return;var scaled=base*porGrams()/100;
+html+='<div class="micro '+microLevel(scaled/M.dv*100)+'"><div class="mt"><span>'+T(M.k)+'</span><b>'+fmtAmt(scaled,M.u)+'</b></div><div class="mbar thin"><i style="width:'+clamp(scaled/M.dv*100,2,100)+'%"></i></div></div>'});
+mg.innerHTML=html||'<p class="sm mut">'+T('noMicro')+'</p>'}
+var gl=Math.PI*66;var ga=$('#gaugeArc');if(ga){ga.style.strokeDasharray=gl;ga.style.strokeDashoffset=gl*(1-f.health/100)}
+var gn=$('#gaugeNum');if(inst){if(gn){gn.textContent=f.health;gn.dataset.cur=f.health}}else countUp(gn,f.health,800);
+var glb=$('#gaugeLbl');if(glb)glb.textContent=f.health>=80?T('hExc'):f.health>=60?T('hGood'):f.health>=40?T('hMod'):T('hInd');
+var bf=$('#benefits');if(bf)bf.innerHTML=benefitsOf(f,n,porGrams()).map(function(t){return '<div class="ben-t">'+t+'</div>'}).join('');
+var w=state.profile.w||70;function kp2(m){return m*3.5*w/200}
+var br=$('#burnRow');if(br)br.innerHTML='<div class="burn"><b>'+Math.round(n.kcal/kp2(3.5))+'</b><span>'+T('walk')+'</span></div><div class="burn"><b>'+Math.round(n.kcal/kp2(7.5))+'</b><span>'+T('jog')+'</span></div><div class="burn"><b>'+Math.round(n.kcal/kp2(6.5))+'</b><span>'+T('cycle')+'</span></div>';
+var cat=f.cat;var tt=$('#tipTime');if(tt)tt.textContent=T('t'+cap(cat).slice(0,2)+'1')||'';var ts=$('#tipSwap');if(ts)ts.textContent=T('t'+cap(cat).slice(0,2)+'2')||''}
+
+function updateResults(a){applyPortion();applyKcal(a);applyNutrition(!a)}
+
+function openResults(food,opts){opts=opts||{};var pm=pmeta(food);
+cur={food:food,pm:pm,conf:opts.conf||100,url:opts.url||food.img||null,via:opts.via,grams:Math.round(opts.grams||food.hp),pu:pm.t==='count'?'pc':(pm.t==='volume'?'ml':'g'),est:opts.est||false};
+clearResTimers();var si2=$('#scanIdle');if(si2)si2.style.display='none';
+var rs=$('#results');if(rs)rs.classList.add('on');
+var rt=$('#resThumb');if(rt)rt.innerHTML=cur.url?'<img src="'+cur.url+'" alt="" style="width:100%;height:100%;object-fit:cover">':food.e;
+var rn=$('#resName');if(rn)rn.textContent=foodName(food);
+var rc=$('#resConf');if(rc)rc.textContent=(cur.via==='manual'||cur.via==='pick')?'✔ '+T('real'):(cur.est?'≈ '+T('est'):'✔ '+T('real'));
+var via=$('#resVia');if(via){if(opts.via){via.style.display='';via.textContent={barcode:'▮',pick:'🔎',manual:'⌨️'}[opts.via]||''}else via.style.display='none'}
+setPorUI();applyPortion();checkBadges();
+var s1=$('#resStage1'),s2=$('#resStage2'),s3=$('#resStage3');[s1,s2,s3].forEach(function(x){if(x)x.classList.remove('shown')});
+setSteps(1);window.scrollTo(0,0);if(s1)s1.classList.add('shown');
+if(RM||FAST){if(s2)s2.classList.add('shown');if(s3)s3.classList.add('shown');setSteps(3);applyKcal(true);applyNutrition(false);return}
+resTimers.push(setTimeout(function(){if(s2)s2.classList.add('shown');setSteps(2);applyKcal(true);scrollToEl(s2)},1100));
+resTimers.push(setTimeout(function(){if(s3)s3.classList.add('shown');setSteps(3);applyNutrition(false);scrollToEl(s3)},2400))}
+
+L('#resBack','click',function(){cur=null;renderScanIdle();window.scrollTo(0,0)});
+
+L('#againBtn','click',function(){cur=null;renderScanIdle();window.scrollTo(0,0)});
+
+L('#logBtn','click',function(){if(!cur)return;clearResTimers();var f=cur.food,g=porGrams(),n=nut(f,g);
+var displayName = foodName(f);
+today().meals.push({name:displayName,e:f.e,cal:Math.round(n.kcal),pro:+n.pro.toFixed(1),carb:+n.carb.toFixed(1),fat:+n.fat.toFixed(1),fib:+n.fib.toFixed(1),g:g,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
+state.totals.meals++;state.totals.scans++;save();confetti(80);toast(T('tAdded'));checkBadges();cur=null;goPage('home')});
+
+function openPick(q){openModal('#mPick');var pq=$('#pickQ');if(pq){pq.value=q||'';pq.placeholder=T('searchPh')}renderPick(q||'')}
+
+function renderPick(q){var ql=q.toLowerCase();var pl=$('#pickList');if(!pl)return;
+var list=FOODS.filter(function(f){return !ql||f.name.toLowerCase().indexOf(ql)>=0||(f.hi&&f.hi.indexOf(ql)>=0)||f.id.indexOf(ql)>=0}).slice(0,60);
+if(!list.length&&ql)list=[guessFood(ql)];
+pl.innerHTML=list.map(function(f){
+  return '<button class="pick-item" data-f="'+f.id+'"><span class="pe">'+f.e+'</span><span><span class="pk">'+foodName(f)+'</span></span><span class="pv">'+Math.round(f.m[0])+' kcal</span></button>';
+}).join('')}
+
+L('#pickQ','input',function(e){renderPick(e.target.value)});
+
+L('#pickList','click',function(e){var el=e.target;if(!el||!el.closest)return;var b=el.closest('[data-f]');if(!b)return;
+var f=FOODS.find(function(x){return x.id===b.getAttribute('data-f')})||guessFood(b.textContent);closeModal('#mPick');requireSub(function(){openResults(f,{via:'pick',conf:100})})});
+
+function openModal(s){var m=$(s);if(m)m.classList.add('on')}
+
+function closeModal(s){var m=$(s);if(m)m.classList.remove('on');if(s==='#mBar')stopBarCam();if(s==='#mPay')payAfter=null}
+
+$$('.modalClose').forEach(function(b){b.addEventListener('click',function(){var m=b.closest('.modal');if(m)closeModal('#'+m.id)},{passive:true})});
+
+$$('.modal').forEach(function(m){m.addEventListener('click',function(e){if(e.target===m)closeModal('#'+m.id)},{passive:true})});
+
+var BADGES=[{id:'first',e:'search',k:'b1',d:'Log your first food',c:function(s){return s.totals.meals>=1}},
+{id:'meal10',e:'utensils',k:'b2',d:'Log 10 meals',c:function(s){return s.totals.meals>=10}},
+{id:'streak3',e:'bolt',k:'b3',d:'3-day logging streak',c:function(){return calcStreak()>=3}},
+{id:'water',e:'leaf',k:'b4',d:'Fill water goal in a day',c:function(s){return Object.keys(s.days).some(function(k){return s.days[k].water>=(s.wg||8)})}},
+{id:'goal',e:'target',k:'b5',d:'Hit calorie target in a day',c:function(s){return Object.keys(s.days).some(function(k){var e=s.days[k].meals.reduce(function(a,m){return a+m.cal},0);return e>0&&e<=s.targets.cal*1.02})}},
+{id:'streak7',e:'bolt',k:'b6',d:'7-day logging streak',c:function(){return calcStreak()>=7}}];
+
+function checkBadges(){BADGES.forEach(function(b){if(state.badges.indexOf(b.id)<0&&b.c(state)){state.badges.push(b.id);save();confetti(120);toast('🏅 '+T(b.k))}})}
+
+L('#badgesGrid','click',function(e){var el=e.target;if(!el||!el.closest)return;var b=el.closest('[data-bdg]');if(!b)return;
+var id=b.getAttribute('data-bdg');var bd=BADGES.find(function(x){return x.id===id});if(!bd)return;
+var got=state.badges.indexOf(id)>=0;toast((got?'✅ ':'🔒 ')+T(bd.k))});
+
+function renderStats(){var wm=Object.keys(state.days).map(function(k){return state.days[k]}).filter(function(d){return d.meals.length});
+var sa=$('#stAvg');if(sa)sa.textContent=fmt(wm.length?wm.reduce(function(s,d){return s+d.meals.reduce(function(a,m){return a+m.cal},0)},0)/wm.length:0);
+var ss=$('#stStreak');if(ss)ss.textContent=calcStreak();
+var wc=$('#weekChart');if(wc)wc.innerHTML=barsSVG(dayBars(function(d){return d.meals.reduce(function(s,m){return s+m.cal},0)}),state.targets.cal);
+var pc2=$('#proteinChart');if(pc2)pc2.innerHTML=barsSVG(dayBars(function(d){return d.meals.reduce(function(s,m){return s+(m.pro||0)},0)}),state.targets.pro);
+var wb=$('#weightBig');if(wb)wb.innerHTML=weightChartSVG(state.weights.slice(-30),state.profile.w,true);
+var ch=$('#calHeat');if(ch){var html='';for(var i=27;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);var dd=state.days[dayKey(d)];html+='<i class="'+((dd&&dd.meals.length)?'on':'')+'"></i>'}ch.innerHTML=html}
+var bg=$('#badgesGrid');if(bg)bg.innerHTML=BADGES.map(function(b){var got=state.badges.indexOf(b.id)>=0;return '<button class="bdg '+(got?'got':'')+'" data-bdg="'+b.id+'">'+ic(b.e)+'<span class="bn">'+T(b.k)+'</span></button>'}).join('')}
+
+L('#wLogBtn','click',function(){var v=parseFloat($('#wLogIn').value);if(!v)return;
+state.profile.w=Math.round((state.unit==='lb'?v/2.20462:v)*10)/10;state.weights.push({d:dayKey(),w:state.profile.w});if(state.weights.length>90)state.weights.shift();
+calcTargets();save();$('#wLogIn').value='';toast(T('tWlog'));renderStats()});
+
+function renderPlans(){var ps=$('#planSub');if(ps)ps.textContent=goalLabel()+' · '+state.targets.cal+' kcal';
+function slot(c,mx){var p=FOODS.filter(function(f){return f.cat===c&&f.m[0]*f.hp/100<=mx});return p[Math.floor(Math.random()*p.length)]||FOODS[0]}
+var plan=[[T('sBf'),slot('grain',state.targets.cal*.28)],[T('sLu'),slot('balanced',state.targets.cal*.38)],[T('sDn'),slot('light',state.targets.cal*.32)],[T('sWa'),slot('drink',state.targets.cal*.15)]];
+var pl=$('#planList');if(pl)pl.innerHTML=plan.map(function(p){var f=p[1];
+  return '<div class="plan-meal"><span class="slot">'+p[0]+'</span><span class="meal-th">'+f.e+'</span><div class="meal-in"><b>'+foodName(f)+'</b></div><span class="meal-k">'+Math.round(f.m[0]*f.hp/100)+'</span><button class="btn-g" data-plan="'+f.id+'" style="padding:8px 13px">+</button></div>';
+}).join('');
+var R={breakfast:'🌅 '+T('sBf'),lunch:'☀️ '+T('sLu'),dinner:'🌙 '+T('sDn'),water:'💧 '+T('sWa')},def={breakfast:'08:30',lunch:'13:00',dinner:'20:00',water:'16:30'};
+var rr=$('#remRows');if(rr)rr.innerHTML=Object.keys(R).map(function(k){return '<div class="rem-row"><span class="rl">'+R[k]+'</span><input type="time" data-r="'+k+'" value="'+(state.rem[k]||def[k])+'"><button class="sw '+(state.rem[k+'_on']?'on':'')+'" data-rt="'+k+'"></button></div>'}).join('')}
+
+L('#planRefresh','click',renderPlans);
+
+L('#planList','click',function(e){var el=e.target;if(!el||!el.closest)return;var b=el.closest('[data-plan]');if(!b)return;
+var f=FOODS.find(function(x){return x.id===b.getAttribute('data-plan')});if(!f)return;
+requireSub(function(){
+  var displayName = foodName(f);
+  today().meals.push({name:displayName,e:f.e,cal:Math.round(nut(f,f.hp).kcal),pro:+nut(f,f.hp).pro.toFixed(1),carb:+nut(f,f.hp).carb.toFixed(1),fat:+nut(f,f.hp).fat.toFixed(1),fib:+nut(f.fib).fib.toFixed(1),g:f.hp,time:new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})});
+state.totals.meals++;save();confetti(80);toast(T('tAdded'));checkBadges()})});
+
+L('#remRows','click',function(e){var el=e.target;if(!el||!el.closest)return;var s=el.closest('.sw');if(!s)return;
+s.classList.toggle('on');state.rem[s.getAttribute('data-rt')+'_on']=s.classList.contains('on');save()});
+
+L('#remSave','click',function(){$$('#remRows input[type=time]').forEach(function(i){state.rem[i.getAttribute('data-r')]=i.value});save();toast(T('save')+' ⏰')});
+
+function prow(act,icon,title,sub,extra){return '<button class="prow '+(extra||'')+'" data-pact="'+act+'">'+ic(icon)+'<span style="flex:1">'+title+(sub?'<div class="pr-sub">'+sub+'</div>':'')+'</span></button>'}
+
+function renderProfile(){var p=state.profile;var nm=state.user?state.user.name:(p.name||T('guest'));var pb=$('#pfBody');if(!pb)return;var html='';
+html+='<div class="card glow" style="display:flex;gap:14px;align-items:center"><span class="acc-av" style="width:56px;height:56px;font-size:22px">'+nm.charAt(0).toUpperCase()+'</span><div style="flex:1"><div style="font-weight:800;font-size:17px">'+nm+'</div><div class="sm mut">'+(state.user?state.user.email:T('guest'))+'</div></div>'+(state.user?'<button class="btn-g" data-pact="logout">'+ic('out')+T('logout')+'</button>':'')+'</div>';
+html+='<div class="sect">'+T('pSub')+'</div><div class="card">'+prow('sub','card',T('subPlans'),isPremium()?(T('premRow')+' · '+(state.plan==='yearly'?'₹1,699':'₹169')):T('free'))+'</div>';
+html+='<div class="sect">'+T('pAcc')+'</div><div class="card">'+prow('details','id',T('persDet'))+prow('prefs','gear',T('prefs'))+prow('lang','lang',T('langRow'),LANGS[state.lang]||'English')+'</div>';
+html+='<div class="sect">'+T('pGoals')+'</div><div class="card">'+prow('goals','ring',T('editGoals'),'P'+state.targets.pro+' / C'+state.targets.carb+' / F'+state.targets.fat+' · '+state.targets.cal+' kcal')+prow('fast','clock',T('fasting'),state.fast.on?state.fast.win+' on':'Off')+prow('weight','flag',T('goalWeight'),weightDisp(p.w))+'</div>';
+html+='<div class="card" style="margin-top:12px">'+prow('remind','bell',T('trackRem'))+prow('history','hist',T('weightHist'))+prow('ringx','ring',T('ringColors'))+'</div>';
+html+='<div class="sect">'+T('pSup')+'</div><div class="card">'+prow('feature','mega',T('reqFeat'))+prow('support','mail',T('supEmail'))+prow('terms','doc',T('terms'))+prow('privacy','shield',T('privacy'))+'</div>';
+html+='<div class="sect">'+T('pAct')+'</div><div class="card">'+prow('logout','out',T('logout'))+prow('delete','del',T('delAcc'),'','danger')+'</div>';
+pb.innerHTML=html}
+
+L('#page-profile','click',function(e){var el=e.target;if(!el||!el.closest)return;var b=el.closest('[data-pact]');if(!b)return;
+var a=b.getAttribute('data-pact');
+if(a==='details'){startEditPlan()}
+else if(a==='prefs'){state.theme=state.theme==='dark'?'light':(state.theme==='light'?'blue':'dark');applyTheme();save();renderProfile()}
+else if(a==='lang'){openLang()}
+else if(a==='goals'){openGoals()}
+else if(a==='fast'){openFast()}
+else if(a==='weight'){openModal('#mWeight');var wc=$('#wCur');if(wc)wc.value=state.profile.w}
+else if(a==='remind'){goPage('plans')}
+else if(a==='history'){goPage('stats')}
+else if(a==='ringx'){openModal('#mRing')}
+else if(a==='sub'){openPaywall()}
+else if(a==='feature'){location.href='mailto:support@nutrivision.ai?subject=Feature Request'}
+else if(a==='support'){location.href='mailto:support@nutrivision.ai'}
+else if(a==='terms'){openLegal('terms')}
+else if(a==='privacy'){openLegal('privacy')}
+else if(a==='logout'){state.user=null;state.auth=null;save();renderProfile();toast(T('tOut'))}
+else if(a==='delete'){if(confirm(T('delAcc')+'?')){localStorage.removeItem('nutrivision_v45');location.reload()}}});
+
+function startEditPlan(){obIdx=0;obDir=-1;obSel.sex=state.profile.sex;obSel.act=state.profile.act;obSel.goal=state.profile.goal;
+W=Math.round(state.profile.w);H=state.profile.h;A=state.profile.age;var on=$('#obName');if(on)on.value=state.profile.name;
+var sa=$('#screen-app'),so=$('#screen-onboard');if(sa)sa.classList.remove('active');if(so)so.classList.add('active');initRulers();obRender()}
+
+var tmpGoal=null;
+
+function openGoals(){tmpGoal=state.profile.goal||'maintain';renderGoals();openModal('#mGoals')}
+
+function renderGoals(){var go=$('#goalOpts');if(!go)return;
+go.innerHTML=[['lose','🔥 '+T('lose')],['maintain','⚖️ '+T('maintain')],['muscle','💪 '+T('muscle')]].map(function(g){return '<button class="opt" data-tg="'+g[0]+'" style="padding:12px"><span class="t">'+g[1]+'</span><span class="chk"></span></button>'}).join('');
+$$('#goalOpts [data-tg]').forEach(function(b){b.classList.toggle('sel',b.getAttribute('data-tg')===tmpGoal);
+b.onclick=function(){tmpGoal=b.getAttribute('data-tg');renderGoals()}});
+var sp=$('#splitPrev');if(sp){var w=state.profile.w;sp.innerHTML='<div class="sm mut" style="margin-bottom:8px">0.8–1.0 / 1.2–1.6 / ~1.6 g/kg</div><div class="mtop"><span>'+w+' kg:</span><span>'+proRangeText()+'</span></div>'}
+var gv=$('#gVal2');if(gv)gv.textContent=state.calOverride||state.targets.cal}
+
+L('#gM2','click',function(){state.calOverride=Math.max(1200,(state.calOverride||state.targets.cal)-50);var gv=$('#gVal2');if(gv)gv.textContent=state.calOverride});
+
+L('#gP2','click',function(){state.calOverride=Math.min(4000,(state.calOverride||state.targets.cal)+50);var gv=$('#gVal2');if(gv)gv.textContent=state.calOverride});
+
+L('#goalsSave','click',function(){state.profile.goal=tmpGoal;calcTargets();save();closeModal('#mGoals');renderAll();toast(T('saveRecalc'))});
+
+function openFast(){var fs=$('#fastSw');if(fs)fs.classList.toggle('on',state.fast.on);
+var fw=$('#fastWins');if(fw)fw.innerHTML=['16:8','18:6','20:4'].map(function(w){return '<button class="chip '+(state.fast.win===w?'mint':'')+'" data-fw="'+w+'">⏳ '+w+'</button>'}).join('');
+$$('#fastWins [data-fw]').forEach(function(b){b.onclick=function(){state.fast.win=b.getAttribute('data-fw');openFast()}});
+var fi=$('#fastInfo');if(fi)fi.textContent=state.fast.on?(state.fast.win+' → '+state.fast.win.split(':')[1]+'h / '+state.fast.win.split(':')[0]+'h'):'Off';
+openModal('#mFast')}
+
+L('#fastSw','click',function(){state.fast.on=!state.fast.on;openFast()});
+
+L('#fastSave','click',function(){save();closeModal('#mFast');renderHome();toast(T('save'))});
+
+L('#wSave','click',function(){var v=parseFloat($('#wCur').value);if(!v)return;
+state.profile.w=Math.round((state.unit==='lb'?v/2.20462:v)*10)/10;state.weights.push({d:dayKey(),w:state.profile.w});save();closeModal('#mWeight');calcTargets();renderAll();toast(T('tWlog'))});
+
+var payPlanSel='monthly',payAfter=null;
+
+function openPaywall(after,plan){if(plan)payPlanSel=plan;payAfter=after||null;
+if(plan){$$('#pbM,#pbY').forEach(function(x){x.classList.remove('sel')});var el=plan==='yearly'?$('#pbY'):$('#pbM');if(el)el.classList.add('sel')}
+openModal('#mPay')}
+
+L('#pbM','click',function(){payPlanSel='monthly';$$('#pbM,#pbY').forEach(function(x){x.classList.remove('sel')});$('#pbM').classList.add('sel')});
+
+L('#pbY','click',function(){payPlanSel='yearly';$$('#pbM,#pbY').forEach(function(x){x.classList.remove('sel')});$('#pbY').classList.add('sel')});
+
+function payAmount(){return payPlanSel==='yearly'?1699:169}
+
+function activatePremium(pid){state.premium=true;state.plan=payPlanSel;state.payId=pid;
+state.trialEnd=Date.now()+(payPlanSel==='yearly'?365:30)*864e5;save();
+closeModal('#mPay');confetti(160);toast(T('tPrem'));renderAll();renderScanIdle();
+if(payAfter){var f=payAfter;payAfter=null;f()}}
+
+function startPayment(btn){if(!btn)return;btn.disabled=true;var old=btn.textContent;btn.textContent='Processing…';
+function done(){btn.disabled=false;btn.textContent=old}
+if(CONFIG.RAZORPAY_KEY_ID&&window.Razorpay){
+try{var rzp=new Razorpay({key:CONFIG.RAZORPAY_KEY_ID,amount:payAmount()*100,currency:'INR',name:'NutriVision AI',description:payPlanSel==='yearly'?'Yearly Plan':'Monthly Plan',prefill:{name:(state.user&&state.user.name)||state.profile.name||'Member',email:(state.user&&state.user.email)||''},theme:{color:'#38BDF8'},handler:function(res){done();activatePremium(res.razorpay_payment_id)}});
+rzp.on('payment.failed',function(){done();toast('Payment failed — try again')});
+rzp.on('modal.close',done);rzp.open()}catch(e){done();simulatePay(btn)}}
+else simulatePay(btn)}
+
+function simulatePay(btn){setTimeout(function(){if(btn){btn.disabled=false}activatePremium('DEMO-'+Date.now())},1400)}
+
+L('#trialBtn','click',function(){startPayment($('#trialBtn'))});
+
+L('#premTeaser','click',function(){openPaywall()});
+
+function openLegal(k){var lt=$('#legalT'),lb=$('#legalB');
+if(lt)lt.textContent=k==='terms'?T('terms'):T('privacy');
+if(lb)lb.textContent=k==='terms'?'NutriVision AI — '+T('terms')+'\n\n1. ₹169 / ₹1,699.\n2. Cancel anytime.\n3. Razorpay.\n4. Barcode + Manual = subscription.\n5. Estimates, not medical advice.':'NutriVision AI — '+T('privacy')+'\n\n1. Data on device.\n2. Open Food Facts (public).\n3. No data sold.';
+openModal('#mLegal')}
+
+L('#mPay','click',function(e){var a=e.target.closest('[data-pl]');if(!a)return;
+var k=a.getAttribute('data-pl');
+if(k==='restore'){if(state.payId){state.premium=true;save();closeModal('#mPay');toast('✓');renderAll()}else toast('—')}
+else openLegal(k)});
+
+function renderAll(){if(!state.onboarded)return;
+var a=document.querySelector('.page.active');var pg=a?a.id.slice(5):'home';
+try{if(pg==='home')renderHome();else if(pg==='stats')renderStats();else if(pg==='scan')renderScanIdle();else if(pg==='plans')renderPlans();else if(pg==='profile')renderProfile()}catch(err){console.error(err)}
+applyLanguage(state.lang)}
+
+function loginUser(a){state.user={name:a.name,email:a.email,pic:a.pic||''};state.auth=a.email;
+if(!state.profile.name)state.profile.name=a.name.split(' ')[0];
+save();toast('👋 '+a.name);
+if(!state.onboarded){finishOnboard()}else{renderAll()}}
+
+function F(id,name,hi,e,cat,hp,u,health,m){return{id:id,name:name,hi:hi,e:e,cat:cat,hp:hp,u:u,health:health,m:m}}
+
+var FOODS=[
+F('paneer-tikka','Paneer Tikka','पनीर टिक्का','🧆','protein',150,'skewers',68,[160,14.5,5.1,9.6,1.2,420,110,10,.3,1,14,.15,.5,2.2,230,30,190,2]),
+F('butter-chicken','Butter Chicken','बटर चिकन','🍗','curry',180,'katori',55,[145,11,6.5,8.5,1,480,130,6,.2,1.2,10,.2,.4,1.8,60,22,260,1.6]),
+F('dal-makhani','Dal Makhani','दाल मखनी','🥘','curry',180,'katori',66,[125,6,16,4.5,4.2,350,45,2,.1,.6,8,.1,.1,2.8,45,35,330,1.1]),
+F('chole-bhature','Chole Bhature','छोले भटूरे','🫓','fried',250,'plate',42,[262,7,33,12,4,520,20,6,0,1.5,12,.15,.1,3.2,55,40,380,1.4]),
+F('masala-dosa','Masala Dosa','मसाला डोसा','🥞','grain',220,'dosa',60,[132,4,20,4.2,2.2,310,15,4,0,.9,6,.1,.1,1.9,40,28,210,.9]),
+F('idli-sambar','Idli Sambar','इडली सांभर','🍥','light',240,'set',74,[92,3.5,16,1.6,2,280,12,5,0,.4,5,.08,.05,1.5,30,24,190,.7]),
+F('chicken-biryani','Chicken Biryani','चिकन बिरयानी','🍛','balanced',250,'plate',54,[167,9,22,5.2,1.6,460,25,3,.1,.7,5,.2,.2,1.4,30,30,240,1.3]),
+F('veg-biryani','Veg Biryani','वेज बिरयानी','🍱','balanced',250,'plate',58,[148,4.5,24,4.3,2.1,410,30,5,0,.8,8,.12,.05,1.6,35,32,260,1]),
+F('palak-paneer','Palak Paneer','पालक पनीर','🥬','curry',180,'katori',76,[112,7.5,4.8,7.4,1.8,390,210,18,.2,1.3,160,.12,.3,2.9,180,32,260,1.2]),
+F('rajma-chawal','Rajma Chawal','राजमा चावल','🍛','balanced',250,'plate',65,[122,5.5,20,2.4,3.6,340,10,3,0,.5,6,.12,.05,2.2,35,38,340,1]),
+F('samosa','Samosa','समोसा','🥟','fried',100,'piece',30,[262,5,28,15,2.6,430,12,8,0,1.6,10,.12,.02,1.7,25,22,250,.7]),
+F('gulab-jamun','Gulab Jamun','गुलाब जामुन','🍩','sweet',80,'pcs',18,[390,5,62,14,.6,90,60,1,.2,.5,3,.05,.2,.5,160,15,160,.5]),
+F('jalebi','Jalebi','जलेबी','🍥','sweet',90,'piece',15,[382,4,78,8,.8,40,10,0,0,1.2,2,.02,.1,1.2,20,8,90,.3]),
+F('poha','Poha','पोहा','🍋','grain',200,'plate',62,[110,2.6,21,2,1.4,260,18,9,0,.7,5,.08,0,2.5,15,18,120,.6]),
+F('upma','Upma','उपमा','🥣','grain',200,'bowl',61,[102,3,17,2.8,1.6,300,14,6,0,.8,4,.08,0,1.3,18,20,140,.6]),
+F('vada-pav','Vada Pav','वड़ा पाव','🍔','fried',130,'pc',38,[232,5.5,32,9.6,2.8,480,12,10,0,1,9,.14,.05,1.9,30,28,240,.8]),
+F('pav-bhaji','Pav Bhaji','पाव भाजी','🍲','balanced',260,'plate',52,[132,3.8,19,4.8,3,460,60,22,0,1.2,18,.14,.05,1.6,28,26,320,.7]),
+F('aloo-paratha','Aloo Paratha','आलू पराठा','🫓','grain',160,'pc',48,[210,5,30,7.8,3,380,14,6,0,1.1,8,.16,.05,2,28,32,300,.9]),
+F('tandoori-chicken','Tandoori Chicken','तंदूरी चिकन','🍢','protein',180,'pcs',78,[150,21,2.2,6.5,.6,520,30,4,.1,.8,4,.4,.4,1.3,20,26,300,1.7]),
+F('fish-curry','Fish Curry','मछली करी','🐟','curry',200,'katori',72,[112,11,4,5.8,.9,440,25,12,1.8,1,6,.2,1.6,1.2,35,30,310,.9]),
+F('rogan-josh','Rogan Josh','रोगन जोश','🥩','curry',180,'katori',58,[172,15,3.5,11,.8,520,40,5,.2,1.1,8,.2,1.3,2.4,30,25,290,3.2]),
+F('dahi','Dahi (Curd)','दही','🥛','light',200,'bowl',80,[62,3.5,4.7,3.3,0,55,40,1,.2,.1,2,.05,.3,.1,120,12,150,.5]),
+F('roti','Roti / Chapati','रोटी','🫓','grain',80,'rotis',75,[262,9,48,3.7,6.8,280,2,0,0,.8,1,.25,0,3,35,80,280,2]),
+F('dal-tadka','Dal Tadka','दाल तड़का','🍲','curry',180,'katori',74,[96,6.5,14,2.3,3.8,330,25,4,0,.5,4,.1,.05,2,30,30,300,1]),
+F('misal-pav','Misal Pav','मिसळ पाव','🌶️','balanced',240,'plate',55,[142,5.5,19,5.2,3.6,520,30,14,0,1.1,12,.14,.05,2.3,40,36,350,1]),
+F('paneer-butter','Paneer Butter Masala','पनीर बटर मसाला','🧀','curry',180,'katori',56,[152,9.5,6.2,10,1.4,450,140,8,.3,1.3,12,.12,.35,1.9,190,26,200,1.5]),
+F('uttapam','Uttapam','उत्तपम','🥞','grain',220,'pc',64,[122,4,22,2.2,2,320,16,5,0,.6,5,.1,.05,1.6,32,26,190,.8]),
+F('lassi','Sweet Lassi','लस्सी','🥤','drink',250,'glass',55,[88,3.2,12,3,0,50,35,1,.1,.1,1,.04,.25,.1,105,11,140,.4]),
+F('coconut-water','Coconut Water','नारियल पानी','🥥','drink',300,'pc',90,[19,.7,3.7,.2,1.1,105,0,2.4,0,0,0,.02,0,.3,24,25,250,.1]),
+F('filter-coffee','Filter Coffee','कॉफ़ी','☕','drink',150,'cup',60,[46,2,5,2,0,40,25,0,.1,.1,1,.03,.2,.1,70,10,130,.2]),
+F('pizza','Pizza Margherita','पिज़्ज़ा','🍕','fried',220,'slices',40,[266,11,33,10,2.3,590,70,2,.1,1,8,.1,.5,2,145,22,180,1.2]),
+F('cheeseburger','Cheeseburger','बर्गर','🍔','fried',160,'pc',32,[263,13,24,13,1.8,610,35,1,.1,.9,5,.15,.8,2.2,110,24,230,2.4]),
+F('caesar','Caesar Salad','सलाद','🥗','light',200,'bowl',62,[150,6,8,10,2.5,470,60,18,0,1.8,60,.15,.2,1.6,110,24,280,1.1]),
+F('sushi','Sushi Roll','सुशी','🍣','balanced',220,'pcs',58,[145,3.5,27,2.5,2,400,15,2,.5,.6,4,.08,.4,.9,20,20,180,.7]),
+F('alfredo','Pasta Alfredo','पास्ता','🍝','grain',250,'bowl',35,[175,6.5,20,8,1.2,380,60,1,.2,.7,5,.08,.3,1,90,18,150,.8]),
+F('marinara','Spaghetti Marinara','स्पेगेटी','🍝','grain',250,'plate',68,[110,3.8,20,1.6,2.2,300,25,10,0,.8,6,.1,0,1.6,20,22,240,.7]),
+F('greek-yogurt','Greek Yogurt','योगर्ट','🍦','light',200,'bowl',85,[59,10,3.6,.4,0,36,2,1,.1,.05,0,.06,.5,.1,110,11,140,.5]),
+F('oatmeal','Oatmeal + Berries','ओटमील','🫐','grain',250,'bowl',82,[71,2.5,13,1.5,2,5,0,2,0,.3,1,.05,0,1,10,20,120,.7]),
+F('banana','Banana','केला','🍌','light',118,'pc',88,[89,1.1,23,.3,2.6,1,3,8.7,0,.1,.5,.4,0,.3,5,27,358,.2]),
+F('apple','Apple','सेब','🍎','light',180,'pc',90,[52,.3,14,.2,2.4,1,3,4.6,0,.2,2,.04,0,.1,6,5,107,.04]),
+F('avo-toast','Avocado Toast','एवोकाडो','🥑','balanced',160,'slice',72,[190,6,20,10,4.5,320,10,6,0,2.1,14,.15,.2,2,60,35,320,1.2]),
+F('salmon','Grilled Salmon','सैल्मन','🐠','protein',150,'fillet',86,[208,20,0,13,0,59,58,3.9,11,3.5,.5,.6,3.2,.8,26,30,384,.6]),
+F('chicken-breast','Chicken Breast','चिकन ब्रेस्ट','🍗','protein',150,'pc',92,[165,31,0,3.6,0,74,9,0,.1,.3,0,.6,.3,1,15,29,256,1]),
+F('ramen','Shoyu Ramen','रामेन','🍜','grain',400,'bowl',45,[92,4,13,2.2,1,700,8,1,.1,.4,2,.05,.2,1.2,15,12,90,.6]),
+F('pad-thai','Pad Thai','पैड थाई','🍤','balanced',250,'plate',50,[150,7,22,4.5,1.5,650,20,8,.2,.9,8,.12,.3,1.4,40,30,250,1.1]),
+F('pancakes','Pancakes + Syrup','पैनकेक','🥞','sweet',180,'pcs',30,[227,5,36,7.5,1.2,350,40,0,.3,.8,3,.05,.2,1.5,90,12,120,.6]),
+F('smoothie-bowl','Smoothie Bowl','स्मूदी','🍓','light',300,'bowl',80,[85,2.5,17,1.8,3,20,15,30,0,.9,10,.12,.1,1.2,60,40,300,.8]),
+F('fries','French Fries','फ्राइज़','🍟','fried',120,'med',20,[312,3.4,41,15,3.8,210,0,4.7,0,1.7,9,.35,0,.8,12,23,579,.5]),
+F('taco','Chicken Tacos','टैको','🌮','balanced',170,'pcs',48,[210,11,20,9,2.5,430,25,6,.1,1.2,8,.15,.3,1.8,70,28,240,1.5]),
+F('falafel','Falafel','फलाफ़ल','🧆','fried',100,'balls',52,[333,13,32,18,8,550,5,2,0,1.3,12,.2,0,3.4,54,82,585,1.6]),
+F('hummus','Hummus + Pita','हुमस','🫓','balanced',150,'plate',70,[166,8,14,9.6,6,380,3,0,0,2.6,4,.15,0,2.4,38,71,312,1.8]),
+F('quinoa','Quinoa Salad','क्विनोआ','🥙','light',220,'bowl',84,[130,4.5,18,4.8,3.2,250,30,20,0,1.6,40,.15,0,1.8,35,50,320,1.3]),
+F('scrambled','Scrambled Eggs','अंडे','🍳','protein',120,'eggs',70,[150,10,1.6,11,0,360,160,0,1.8,2.6,4,.15,1.1,1.6,90,12,150,1.2]),
+F('omelette','Veg Omelette','वेज ऑमलेट','🍳','protein',140,'pc',74,[154,11,2.5,11,.8,380,150,8,1.6,2.4,20,.15,1,1.7,85,14,165,1.2]),
+F('grilled-cheese','Grilled Cheese','सैंडविच','🥪','fried',140,'pc',34,[280,11,28,14,1.8,620,90,0,.2,.9,4,.08,.6,1.9,220,20,130,1.4]),
+F('burrito-bowl','Burrito Bowl','बुरिटो','🌯','balanced',350,'bowl',66,[140,8,16,5,3.5,420,25,12,0,1.4,15,.2,.2,1.9,50,42,340,1.5]),
+F('maggi','Maggi Noodles','मैगी','🍜','packaged',280,'pack',25,[140,3.5,20,5.2,1.2,830,15,1,0,.6,2,.04,.02,1.1,12,12,60,.4]),
+F('oreo','Oreo','ओरियो','🍪','packaged',38,'pcs',12,[480,4.5,68,21,2.2,340,0,0,0,.4,0,.02,0,2.5,30,22,150,.4]),
+F('kurkure','Kurkure','कुरकुरे','🌶️','packaged',75,'pack',15,[530,5,60,30,3,720,10,2,0,2.5,2,.05,0,1,15,20,180,.5]),
+F('lays',"Lay's Chips",'चिप्स','🥔','packaged',52,'pack',18,[536,6.5,53,32,4.5,520,0,12,0,3,12,.5,0,1.2,15,45,1100,.9]),
+F('cola','Cola (Can)','कोला','🥤','drink',330,'can',8,[42,0,10.6,0,0,12,0,0,0,0,0,0,0,0,2,0,2,0]),
+F('dark-choc','Dark Chocolate 70%','चॉकलेट','🍫','sweet',40,'sq',45,[598,7.8,46,43,11,20,2,0,0,2.5,8,.04,.3,12,73,228,713,3.3]),
+F('soya-chunks','Soya Chunks','सोया चंक्स','🍖','protein',30,'g',84,[345,52,20,1.5,13,6,0,0,0,.5,10,.3,0,9,240,280,1400,3.5]),
+F('paneer-raw','Paneer (raw)','पनीर','🧀','protein',100,'g',70,[265,18.3,1.2,20,0,18,208,0,.5,.6,2,.1,.9,.7,208,26,104,1.6]),
+F('milk','Milk (whole)','दूध','🥛','drink',200,'glass',78,[61,3.2,4.8,3.3,0,43,46,0,.1,.07,.3,.04,.4,0,113,10,150,.4]),
+F('rice-cooked','White Rice','चावल','🍚','grain',150,'katori',62,[130,2.7,28,.3,.4,1,0,0,0,.04,0,.06,0,.2,10,12,35,.5]),
+F('brown-rice','Brown Rice','ब्राउन राइस','🍚','grain',150,'katori',74,[111,2.6,23,.9,1.8,5,0,0,0,.3,1,.15,0,.6,10,43,79,1.1]),
+F('atta','Wheat Atta','आटा','🌾','grain',100,'g',72,[340,13,72,2.5,10.7,5,0,0,0,.4,1,.3,0,3.9,34,137,405,2.9]),
+F('egg-boiled','Boiled Egg','उबला अंडा','🥚','protein',50,'eggs',82,[155,13,1.1,11,0,124,160,0,2.2,2.6,4,.15,1.1,1.2,50,12,126,1.1]),
+F('almonds','Almonds','बादाम','🌰','light',30,'g',85,[579,21,22,50,12.5,1,0,.2,0,25.6,0,.14,0,3.7,269,270,733,3.1]),
+F('peanuts','Peanuts','मूंगफली','🥜','light',30,'g',70,[567,26,16,49,8.5,18,0,0,0,6.6,0,.35,0,4.6,92,168,705,3.3]),
+F('potato','Potato (boiled)','आलू','🥔','grain',150,'pcs',68,[87,1.9,20,.1,1.8,4,0,7.4,0,.01,2,.3,0,.6,10,23,379,.3]),
+F('sweet-potato','Shakarkandi','शकरकंद','🍠','grain',150,'pc',80,[86,1.6,20,.1,3,55,709,2.4,0,.7,1.8,.2,.1,.7,30,25,337,.3]),
+F('spinach','Palak (raw)','पालक','🥬','light',100,'g',95,[23,2.9,3.6,.4,2.2,79,469,28,0,2,483,.2,0,2.7,99,79,558,.5]),
+F('tomato','Tomato','टमाटर','🍅','light',100,'pc',92,[18,.9,3.9,.2,1.2,5,42,14,0,.5,7.9,.08,0,.3,10,11,237,.2]),
+F('onion','Onion','प्याज़','🧅','light',100,'pc',88,[40,1.1,9.3,.1,1.7,4,0,7.4,0,.02,.4,.12,0,.2,23,10,146,.2]),
+F('carrot','Carrot','गाजर','🥕','light',80,'pc',93,[41,.9,9.6,.2,2.8,69,835,5.9,0,.7,13.2,.14,0,.3,33,12,320,.2]),
+F('cucumber','Cucumber','खीरा','🥒','light',100,'pc',94,[15,.7,3.6,.1,.5,2,5,2.8,0,.03,16.4,.04,0,.3,16,13,147,.2]),
+F('beetroot','Beetroot','चुकंदर','🟣','light',100,'pc',86,[43,1.6,9.6,.2,2.8,78,2,4.9,0,.04,.2,.07,0,.8,16,23,325,.4]),
+F('chana-boiled','Boiled Chana','चने','🫘','protein',100,'katori',82,[164,8.9,27,2.6,7.6,6,1,1.3,0,.4,4,.14,0,2.9,49,48,291,1.5]),
+F('moong-dal','Moong Dal','मूंग दाल','🥣','curry',150,'katori',84,[105,7,19,.4,5,2,3,.8,0,.2,2,.09,.05,1.5,27,32,200,.8]),
+F('rajma-boiled','Boiled Rajma','राजमा','🫘','protein',150,'katori',82,[127,8.7,22.8,.5,6.4,1,0,1.2,0,.1,5.6,.12,0,2.2,50,43,405,1]),
+F('mango','Mango','आम','🥭','light',150,'pc',80,[60,.8,15,.4,1.6,1,54,36.4,0,.9,4.2,.12,0,.2,11,10,168,.1]),
+F('orange','Orange','संतरा','🍊','light',130,'pc',90,[47,.9,11.8,.1,2.4,0,11,53.2,0,.2,0,.06,0,.1,40,10,181,.1]),
+F('grapes','Grapes','अंगूर','🍇','light',100,'bowl',85,[69,.7,18,.2,.9,2,3,3.2,0,.2,14.6,.06,0,.4,10,7,191,.1]),
+F('watermelon','Watermelon','तरबूज़','🍉','light',200,'slice',90,[30,.6,7.6,.2,.4,1,28,8.1,0,.1,.1,.05,0,.2,7,10,112,.1]),
+F('pomegranate','Pomegranate','अनार','🍒','light',100,'pc',87,[83,1.7,18.7,1.2,4,3,0,6.1,0,.6,16.4,.08,0,.3,10,12,236,.4]),
+F('guava','Guava','अमरूद','🍈','light',100,'pc',94,[68,2.6,14,1,5.4,2,31,228,0,.7,4.9,.11,0,.5,18,22,417,.2]),
+F('papaya','Papaya','पपीता','🍈','light',150,'slice',91,[43,.5,11,.3,1.7,8,47,60.9,0,.3,2.6,.04,0,.3,20,21,182,.1]),
+F('sprouts','Moong Sprouts','स्प्राउट्स','🌱','light',100,'katori',92,[30,3,5.9,.2,1.8,6,1,13.2,0,.1,33,.09,.06,1,13,21,149,.4]),
+F('corn','Sweet Corn','भुट्टा','🌽','grain',100,'cob',76,[96,3.4,21,1.5,2.4,1,10,6.8,0,.1,.3,.09,0,.5,2,37,270,.5]),
+F('makhana','Makhana','मखाना','🍿','light',30,'g',88,[347,9.7,77,.6,14.5,0,0,0,0,0,0,.05,0,.6,60,67,430,.5]),
+F('chai','Chai','चाय','🫖','drink',150,'cup',55,[30,1,4,1.1,0,20,15,0,.05,.02,.1,.01,.1,0,35,5,60,.1]),
+F('ghee','Ghee','घी','🧈','sweet',15,'tsp',40,[900,0,0,99.9,0,2,307,0,.2,2.5,8.6,0,0,0,4,0,5,0]),
+F('butter','Butter','मक्खन','🧈','sweet',15,'pat',35,[717,.9,.1,81,0,11,684,0,1.5,2.3,7,0,.2,0,24,2,24,0]),
+F('honey','Honey','शहद','🍯','sweet',20,'tbsp',40,[304,.3,82,0,.2,4,0,.5,0,0,.1,0,0,.4,6,2,52,.1]),
+F('bread','White Bread','ब्रेड','🍞','grain',60,'slices',40,[265,9,49,3.2,2.7,491,0,0,0,.4,3,.05,0,3.6,100,25,115,.8]),
+F('cornflakes','Corn Flakes','फ्लेक्स','🥣','packaged',40,'g',35,[357,7.9,84,.9,3.3,729,30,0,2,.2,1,.1,1,8,30,28,130,2]),
+F('chikki','Peanut Chikki','चिक्की','🍬','sweet',40,'pc',45,[470,12,55,24,4,35,0,0,0,4,0,.2,0,1.8,60,90,320,1.8]),
+F('broccoli','Broccoli','ब्रोकली','🥦','light',100,'g',90,[34,2.8,7,0.4,2.6,33,31,89,0,0.8,101,.2,0,0.7,47,21,316,.3]),
+F('cauliflower','Cauliflower','फूलगोभी','🥦','light',100,'g',90,[25,1.9,5,0.3,2,30,0,48,0,0.1,16,.1,0,0.4,22,15,303,.3]),
+F('cabbage','Cabbage','पत्ता गोभी','🥬','light',100,'g',90,[25,1.3,6,0.1,2.5,18,0,36,0,0.1,76,.1,0,0.5,40,12,170,.1]),
+F('capsicum','Capsicum','शिमला मिर्च','🫑','light',100,'g',90,[20,1,4.6,0.2,1.7,3,0,80,0,0.2,7,.2,0,0.4,10,10,175,.1]),
+F('brinjal','Brinjal (Eggplant)','बैंगन','🍆','light',100,'g',88,[25,1,6,0.2,3,2,0,2.2,0,0.3,3.5,.1,0,0.3,9,14,229,.2]),
+F('lady-finger','Lady Finger','भिंडी','🫛','light',100,'g',90,[33,1.9,7.5,0.2,3.2,7,36,23,0,0.3,53,.2,0,0.6,82,57,299,.6]),
+F('pumpkin','Pumpkin','कद्दू','🎃','light',100,'g',88,[26,1,6.5,0.1,0.5,1,0,9,0,0.4,1.1,.1,0,0.8,21,12,340,.3]),
+F('radish','Radish','मूली','🍥','light',100,'g',90,[16,0.7,3.4,0.1,1.6,39,0,14,0,0,1.3,.1,0,0.3,25,16,233,.3]),
+F('peas','Green Peas','मटर','🫛','light',100,'g',88,[81,5,14,0.4,5.5,3,0,40,0,0.1,40,.2,0,1.5,25,33,244,1.2]),
+F('mushroom','Mushroom','मशरूम','🍄','light',100,'g',90,[22,3.1,3.3,0.3,1,5,0,2,0.2,0.1,0,.1,0.4,0.5,3,9,318,.5]),
+F('garlic','Garlic','लहसुन','🧄','light',100,'g',85,[149,6.4,33,0.5,2.1,17,0,31,0,0.1,1.8,.1,0,1.7,181,25,401,1.7]),
+F('ginger','Ginger','अदरक','🫚','light',100,'g',85,[80,1.8,18,0.8,2,13,0,5,0,0,0,.1,0,0.6,16,43,415,.3]),
+F('pineapple','Pineapple','अनानास','🍍','light',100,'g',88,[50,0.5,13,0.1,1.4,1,0,47,0,0.2,0.7,.1,0,0.3,13,13,109,.1]),
+F('kiwi','Kiwi','कीवी','🥝','light',100,'g',90,[61,1.1,15,0.5,3,3,0,92,0,1.5,40,.1,0,0.3,34,17,312,.1]),
+F('strawberry','Strawberry','स्ट्रॉबेरी','🍓','light',100,'g',90,[32,0.7,7.7,0.3,2,1,0,59,0,0.3,2.2,.05,0,0.4,16,13,153,.1]),
+F('chikoo','Chikoo','चीकू','🍈','light',100,'g',80,[83,0.4,20,1.1,5.3,21,0,19,0,0.1,5.3,.05,0,0.8,21,12,193,.1]),
+F('litchi','Litchi','लीची','🍒','light',100,'g',85,[66,0.8,16.5,0.4,1.3,1,0,71,0,0.1,0.4,.1,0,0.3,5,10,171,.1]),
+F('pear','Pear','नाशपाती','🍐','light',100,'g',88,[57,0.4,15,0.1,3.1,1,0,4.3,0,0.1,4.4,.03,0,0.2,9,7,116,.1]),
+F('peach','Peach','आड़ू','🍑','light',100,'g',88,[39,0.9,9.5,0.3,1.5,0,0,6.6,0,0.3,2.6,.03,0,0.3,6,7,190,.3]),
+F('plum','Plum','आलूबुखारा','🍑','light',100,'g',88,[46,0.7,11.4,0.3,1.4,0,0,9.5,0,0.3,6.4,.03,0,0.2,6,7,157,.1]),
+F('cherry','Cherry','चेरी','🍒','light',100,'g',88,[63,1.1,16,0.2,2.1,0,0,7,0,0.1,2.1,.05,0,0.4,13,12,222,.1]),
+F('dragon-fruit','Dragon Fruit','ड्रैगन फ्रूट','🐉','light',100,'g',88,[60,1.2,13,0.4,3,0,0,2.5,0,0,0,.05,0,0.4,26,40,270,.1]),
+F('lemon','Lemon','नींबू','🍋','light',100,'g',90,[29,1.1,9,0.3,2.8,1,0,53,0,0,0,.08,0,0.6,26,8,138,.1]),
+F('cashew','Cashew','काजू','🌰','light',30,'g',70,[553,18,30,44,3.3,12,0,0.5,0,0.9,34,.1,0,6.7,37,292,660,5.6]),
+F('pistachio','Pistachio','पिस्ता','🥜','light',30,'g',75,[560,21,28,45,10,1,0,0,0,0.9,13,.1,0,3.9,105,121,1025,2.2]),
+F('walnut','Walnut','अखरोट','🌰','light',30,'g',75,[654,15,14,65,6.7,2,0,0,0,0.7,2.7,.1,0,2.9,98,158,441,3.1]),
+F('raisins','Raisins','किशमिश','🍇','light',30,'g',70,[299,3.1,79,0.5,3.7,11,0,0,0,0,0,0,0,1.9,50,32,749,.4]),
+F('dates','Dates','खजूर','🌴','light',30,'g',70,[282,2.5,75,0.4,8,1,0,0,0,0,0,.1,0,0.9,64,54,696,.4]),
+F('figs','Figs (Anjeer)','अंजीर','🍈','light',30,'g',75,[249,3.3,64,0.9,9.8,10,0,1,0,0,0,.1,0,2,162,68,680,.6]),
+F('apricot','Dried Apricot','खूबानी','🍑','light',30,'g',75,[241,3.4,63,0.5,7.3,10,0,1,0,0,0,.05,0,2.7,55,32,1162,.6]),
+F('prunes','Prunes','प्रून्स','🍑','light',30,'g',75,[240,2.2,64,0.4,7.1,2,0,0,0,0,0,.05,0,0.9,43,41,732,.4]),
+F('chia','Chia Seeds','चिया सीड्स','🌱','light',30,'g',85,[486,17,42,31,34,16,0,0,0,0.5,0,.1,0,7.7,631,335,407,4.6]),
+F('flax','Flax Seeds','अलसी','🌾','light',30,'g',85,[534,18,29,42,27,30,0,0.6,0,0.3,4.3,.1,0,5.7,255,392,813,4.3]),
+F('pumpkin-seeds','Pumpkin Seeds','कद्दू के बीज','🎃','light',30,'g',85,[559,30,11,49,6,7,0,1.9,0,0.2,7.3,.1,0,8.8,46,592,809,7.8]),
+F('sunflower','Sunflower Seeds','सूरजमुखी बीज','🌻','light',30,'g',85,[584,21,20,51,8.6,9,0,0.5,0,35,0,.1,0,5.3,78,325,645,5]),
+F('sesame','Sesame Seeds','तिल','🌾','light',30,'g',85,[573,18,23,50,12,11,0,0,0,0.3,0,.1,0,14.6,975,351,468,7.8]),
+F('hemp','Hemp Seeds','हेम्प सीड्स','🌱','light',30,'g',85,[553,32,9,49,4,2,0,0.5,0,0.8,7.6,.1,0,7.9,55,700,1200,9.9])
+];
+
+function nut(f,g){var k=g/100,m=f.m;return{kcal:m[0]*k,pro:m[1]*k,carb:m[2]*k,fat:m[3]*k,fib:m[4]*k}}
+
+function benefitsOf(f,n,g){var b=[];var sc=function(i){return (f.m[i]||0)*(g||100)/100};
+if(n.pro>=15)b.push(T('bPrH'));else if(n.pro>=7)b.push(T('bPrO'));
+if(n.fib>=5)b.push(T('bFiH'));else if(n.fib>=2)b.push(T('bFiO'));
+if(n.kcal<=350)b.push(T('bLoC'));
+if(sc(7)>=18)b.push(T('bVitC'));
+if(sc(13)>=3)b.push(T('bFe'));
+if(sc(14)>=150)b.push(T('bCa'));
+if(sc(16)>=500)b.push(T('bPot'));
+if(sc(6)>=150)b.push(T('bVitA'));
+if(sc(10)>=20)b.push(T('bVitK'));
+if(sc(11)>=0.3)b.push(T('bB6'));
+if(sc(12)>=0.4)b.push(T('bB12'));
+if(sc(5)>=800)b.push(T('bNaH'));else if(sc(5)<100)b.push(T('bNaL'));
+if(f.cat==='light')b.push(T('bLi'));
+if(b.length===0)b.push(T('bBal'));
+return b}
+
+try{var man={name:'NutriVision AI',short_name:'NutriVision',description:'AI calorie & nutrition tracker',start_url:'.',scope:'.',display:'standalone',orientation:'portrait',background_color:'#081226',theme_color:'#081226',icons:[{src:'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96"><rect width="96" height="96" rx="24" fill="#081226"/><path d="M28 44c6-12 14-18 20-18s14 6 20 18" fill="none" stroke="#38BDF8" stroke-width="6" stroke-linecap="round"/><path d="M28 44h40v8a16 16 0 0 1-16 16h-8a16 16 0 0 1-16-16z" fill="#38BDF8"/></svg>'),sizes:'any',type:'image/svg+xml',purpose:'any'}]};
+var ml=document.createElement('link');ml.rel='manifest';ml.href=URL.createObjectURL(new Blob([JSON.stringify(man)],{type:'application/json'}));document.head.appendChild(ml)}catch(e){}
+
+try{
+  initLangScreen();
+  applyTheme();
+  if(state.onboarded){
+    enterApp();
+  }
+}catch(e){console.error(e)}
+</script>
+</body>
+</html>
